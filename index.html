@@ -3,11 +3,28 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AI Engineer Lab</title>
-  <meta name="description" content="Learn AI and ML concepts visually, practice in interactive labs, and design AI systems on a canvas." />
+  <title>AI Engineer Lab — Learn AI &amp; Machine Learning Interactively (Free Labs)</title>
+  <meta name="description" content="Learn AI the hands-on way: free visual lessons on machine learning, deep learning, LLMs, RAG and agents, interactive AI labs, and an AI system design studio." />
+  <meta name="keywords" content="learn AI, AI course, machine learning, deep learning, LLM, transformers, attention, RAG, AI agents, AI engineer, interactive AI labs, AI system design" />
+  <meta name="author" content="Hassan Tariq" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://hassan-tariq1992.github.io/ai-engineer-lab/" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0b0f17" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AI Engineer Lab" />
+  <meta property="og:title" content="AI Engineer Lab — Learn AI &amp; Machine Learning Interactively" />
+  <meta property="og:description" content="Free visual AI lessons, interactive labs (neural networks, attention, RAG, sampling) and an AI system design studio." />
+  <meta property="og:url" content="https://hassan-tariq1992.github.io/ai-engineer-lab/" />
+  <meta property="og:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI Engineer Lab — Learn AI &amp; Machine Learning Interactively" />
+  <meta name="twitter:description" content="Free visual AI lessons, interactive labs and an AI system design studio." />
+  <meta name="twitter:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hassan-tariq1992.github.io/ai-engineer-lab/#website","name":"AI Engineer Lab","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/","description":"Learn AI and machine learning interactively with visual lessons, labs and an AI system design studio.","inLanguage":"en","author":{"@type":"Person","name":"Hassan Tariq"}},{"@type":"WebApplication","name":"AI Engineer Lab","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"author":{"@type":"Person","name":"Hassan Tariq"}}]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=4" />
+  <link rel="stylesheet" href="css/styles.css?v=5" />
   <script>
     try { const t = localStorage.getItem('ailab.theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
@@ -32,25 +49,43 @@
 
   <div class="layout">
     <aside class="sidebar" id="sidebar"></aside>
-    <main class="main" id="view"></main>
+    <main class="main" id="view">
+      <div class="container">
+        <h1>Learn AI &amp; Machine Learning Interactively</h1>
+        <p class="lead">Free visual lessons on machine learning, deep learning, transformers, LLMs, RAG and AI agents — plus hands-on AI labs and an AI system design studio.</p>
+        <p><a href="learn/">Browse all AI lessons</a> · <a href="labs/">Interactive AI labs</a> · <a href="interview/">AI engineer interview questions</a></p>
+      </div>
+    </main>
   </div>
-  <footer class="site-footer">⚠ AI Engineer Lab — © 2026 Hassan Tariq. Source code is copyright protected.</footer>
+  <!-- SEO-FOOTER -->
+  <footer class="site-footer seo-footer">
+  <nav class="seo-links">
+    <div><b>ML Foundations</b><a href="learn/what-is-ml/">What is Machine Learning?</a><a href="learn/linear-regression/">Linear Regression &amp; Loss</a><a href="learn/gradient-descent/">Gradient Descent</a><a href="learn/overfitting/">Overfitting &amp; Bias-Variance</a><a href="learn/classification-metrics/">Classification Metrics</a></div>
+    <div><b>Deep Learning</b><a href="learn/neural-networks/">Neurons, Layers &amp; Activations</a><a href="learn/backpropagation/">Backpropagation</a><a href="learn/training-tricks/">Training Deep Networks</a></div>
+    <div><b>Transformers &amp; LLMs</b><a href="learn/tokenization/">Tokenization</a><a href="learn/embeddings/">Embeddings &amp; Vector Similarity</a><a href="learn/attention/">Self-Attention</a><a href="learn/transformer/">The Transformer &amp; LLM Training</a><a href="learn/sampling/">Decoding: Temperature, Top-k, Top-p</a></div>
+    <div><b>LLM Engineering</b><a href="learn/prompting/">Prompt Engineering</a><a href="learn/rag/">Retrieval-Augmented Generation (RAG)</a><a href="learn/agents/">Tool Use &amp; Agents</a><a href="learn/fine-tuning/">Fine-tuning &amp; LoRA</a><a href="learn/evaluation/">Evaluating LLM Apps</a></div>
+    <div><b>AI in Production</b><a href="learn/serving/">Serving: Latency &amp; Throughput</a><a href="learn/cost/">Cost Optimization</a><a href="learn/guardrails/">Safety &amp; Guardrails</a><a href="learn/monitoring/">Observability &amp; Drift</a></div>
+    <div><b>Labs</b><a href="labs/attention/">Self-Attention Visualizer</a><a href="labs/cost/">LLM Cost &amp; Latency Estimator</a><a href="labs/gradient/">Gradient Descent Playground</a><a href="labs/metrics/">Precision, Recall &amp; Thresholds</a><a href="labs/neural/">Neural Network Playground</a><a href="labs/overfit/">Overfitting &amp; Regularization</a><a href="labs/rag/">RAG Retrieval Lab</a><a href="labs/sampling/">Temperature &amp; Sampling</a><a href="labs/tokenizer/">BPE Tokenizer Lab</a></div>
+  </nav>
+  <p>⚠ AI Engineer Lab — © 2026 Hassan Tariq. Source code is copyright protected.</p>
+</footer>
+  <!-- /SEO-FOOTER -->
   <div class="toast" id="toast"></div>
 
-  <script src="js/store.js?v=4"></script>
-  <script src="js/content.js?v=4"></script>
-  <script src="js/ui.js?v=4"></script>
-  <script src="js/labs/gradient.js?v=4"></script>
-  <script src="js/labs/overfit.js?v=4"></script>
-  <script src="js/labs/neural.js?v=4"></script>
-  <script src="js/labs/metrics.js?v=4"></script>
-  <script src="js/labs/tokenizer.js?v=4"></script>
-  <script src="js/labs/attention.js?v=4"></script>
-  <script src="js/labs/sampling.js?v=4"></script>
-  <script src="js/labs/rag.js?v=4"></script>
-  <script src="js/labs/cost.js?v=4"></script>
-  <script src="js/studio.js?v=4"></script>
-  <script src="js/interview.js?v=4"></script>
-  <script src="js/app.js?v=4"></script>
+  <script src="js/store.js?v=5"></script>
+  <script src="js/content.js?v=5"></script>
+  <script src="js/ui.js?v=5"></script>
+  <script src="js/labs/gradient.js?v=5"></script>
+  <script src="js/labs/overfit.js?v=5"></script>
+  <script src="js/labs/neural.js?v=5"></script>
+  <script src="js/labs/metrics.js?v=5"></script>
+  <script src="js/labs/tokenizer.js?v=5"></script>
+  <script src="js/labs/attention.js?v=5"></script>
+  <script src="js/labs/sampling.js?v=5"></script>
+  <script src="js/labs/rag.js?v=5"></script>
+  <script src="js/labs/cost.js?v=5"></script>
+  <script src="js/studio.js?v=5"></script>
+  <script src="js/interview.js?v=5"></script>
+  <script src="js/app.js?v=5"></script>
 </body>
 </html>

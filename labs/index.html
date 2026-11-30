@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive AI Labs — Neural Networks, Attention, RAG &amp; More | AI Engineer Lab</title>
+<meta name="description" content="9 free in-browser AI labs: train a neural network, visualize attention, tune RAG retrieval, play with temperature and estimate LLM costs.">
+<meta name="author" content="Hassan Tariq">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://hassan-tariq1992.github.io/ai-engineer-lab/labs/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Engineer Lab">
+<meta property="og:title" content="Interactive AI Labs — Neural Networks, Attention, RAG &amp; More | AI Engineer Lab">
+<meta property="og:description" content="9 free in-browser AI labs: train a neural network, visualize attention, tune RAG retrieval, play with temperature and estimate LLM costs.">
+<meta property="og:url" content="https://hassan-tariq1992.github.io/ai-engineer-lab/labs/">
+<meta property="og:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Interactive AI Labs — Neural Networks, Attention, RAG &amp; More | AI Engineer Lab">
+<meta name="twitter:description" content="9 free in-browser AI labs: train a neural network, visualize attention, tune RAG retrieval, play with temperature and estimate LLM costs.">
+<meta name="twitter:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css?v=5">
+<script>try{var t=localStorage.getItem('ailab.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://hassan-tariq1992.github.io/ai-engineer-lab/labs/attention/","name":"Self-Attention Visualizer"},{"@type":"ListItem","position":2,"url":"https://hassan-tariq1992.github.io/ai-engineer-lab/labs/cost/","name":"LLM Cost & Latency Estimator"},{"@type":"ListItem","position":3,"url":"https://hassan-tariq1992.github.io/ai-engineer-lab/labs/gradient/","name":"Gradient Descent Playground"},{"@type":"ListItem","position":4,"url":"https://hassan-tariq1992.github.io/ai-engineer-lab/labs/metrics/","name":"Precision, Recall & Thresholds"},{"@type":"ListItem","position":5,"url":"https://hassan-tariq1992.github.io/ai-engineer-lab/labs/neural/","name":"Neural Network Playground"},{"@type":"ListItem","position":6,"url":"https://hassan-tariq1992.github.io/ai-engineer-lab/labs/overfit/","name":"Overfitting & Regularization"},{"@type":"ListItem","position":7,"url":"https://hassan-tariq1992.github.io/ai-engineer-lab/labs/rag/","name":"RAG Retrieval Lab"},{"@type":"ListItem","position":8,"url":"https://hassan-tariq1992.github.io/ai-engineer-lab/labs/sampling/","name":"Temperature & Sampling"},{"@type":"ListItem","position":9,"url":"https://hassan-tariq1992.github.io/ai-engineer-lab/labs/tokenizer/","name":"BPE Tokenizer Lab"}]}</script>
+</head>
+<body>
+<header class="topbar">
+  <a href="../" class="brand"><span class="brand-mark">◆</span> AI Engineer <b>Lab</b></a>
+  <nav class="topnav" style="display:flex">
+    <a href="../learn/">Learn</a><a href="../labs/">Labs</a><a href="../#/studio">Design Studio</a><a href="../interview/">Interview</a>
+  </nav>
+  <div class="topbar-right"><a class="btn small primary" style="white-space:nowrap" href="../#/">Open the app</a></div>
+</header>
+<main class="main" style="padding-top:28px">
+<div class="container wide">
+  <h1>Interactive AI Labs</h1>
+  <p class="lead">Learn AI by doing. Each lab is a live simulation with goals — no installs, runs in your browser.</p>
+  <div class="grid c3"><a class="card link" href="attention/"><div class="icon-big">🔍</div><h3>Self-Attention Visualizer</h3><p class="small muted">See how Q·Kᵀ scores, scaling, softmax and causal masking produce attention weights.</p></a><a class="card link" href="cost/"><div class="icon-big">💸</div><h3>LLM Cost &amp; Latency Estimator</h3><p class="small muted">Model a production LLM feature: tokens, caching, routing and streaming → monthly cost and latency.</p></a><a class="card link" href="gradient/"><div class="icon-big">⛰️</div><h3>Gradient Descent Playground</h3><p class="small muted">Drop a ball on a loss surface and tune learning rate &amp; momentum to reach the minimum.</p></a><a class="card link" href="metrics/"><div class="icon-big">🎚️</div><h3>Precision, Recall &amp; Thresholds</h3><p class="small muted">Slide the decision threshold and watch the confusion matrix, precision/recall and ROC curve change.</p></a><a class="card link" href="neural/"><div class="icon-big">🧠</div><h3>Neural Network Playground</h3><p class="small muted">Build a small network, pick a dataset and watch it learn a decision boundary live.</p></a><a class="card link" href="overfit/"><div class="icon-big">〰️</div><h3>Overfitting &amp; Regularization</h3><p class="small muted">Fit polynomials of increasing degree to noisy data and watch the train/test gap open up.</p></a><a class="card link" href="rag/"><div class="icon-big">📚</div><h3>RAG Retrieval Lab</h3><p class="small muted">Tune chunk size, overlap, top-k and search type. See which chunks reach the prompt — and which answers get lost.</p></a><a class="card link" href="sampling/"><div class="icon-big">🎲</div><h3>Temperature &amp; Sampling</h3><p class="small muted">Reshape a next-token distribution with temperature, top-k and top-p, then sample from it.</p></a><a class="card link" href="tokenizer/"><div class="icon-big">✂️</div><h3>BPE Tokenizer Lab</h3><p class="small muted">Train a byte-pair-encoding tokenizer merge by merge and see how text turns into tokens.</p></a></div>
+  <h2>AI system design challenges</h2>
+  <div class="grid c3"><a class="card link" href="../#/studio/rag-chatbot"><div class="icon-big">📚</div><h3>RAG Docs Chatbot</h3><p class="small muted">Employees ask questions about internal documentation. Answers must be grounded in the docs, with citations, and the docs change weekly.</p></a><a class="card link" href="../#/studio/support-agent"><div class="icon-big">🧭</div><h3>Customer Support Agent</h3><p class="small muted">An agent that answers customers, looks up orders and can issue refunds. Refunds over a limit need a human. It must resist prompt injection.</p></a><a class="card link" href="../#/studio/semantic-search"><div class="icon-big">🔎</div><h3>Semantic Product Search</h3><p class="small muted">E-commerce search for 5M products. Must handle natural-language queries (&quot;comfy shoes for running in rain&quot;) AND exact SKUs. p95 latency &lt; 300 ms, no LLM generation.</p></a><a class="card link" href="../#/studio/ml-pipeline"><div class="icon-big">🏋️</div><h3>Fraud Model: Train → Deploy → Monitor</h3><p class="small muted">A classic ML system: train a fraud classifier on transaction history, deploy it behind an API with &lt; 50 ms latency, and retrain automatically when data drifts.</p></a></div>
+</div>
+</main>
+<footer class="site-footer seo-footer">
+  <nav class="seo-links">
+    <div><b>ML Foundations</b><a href="../learn/what-is-ml/">What is Machine Learning?</a><a href="../learn/linear-regression/">Linear Regression &amp; Loss</a><a href="../learn/gradient-descent/">Gradient Descent</a><a href="../learn/overfitting/">Overfitting &amp; Bias-Variance</a><a href="../learn/classification-metrics/">Classification Metrics</a></div>
+    <div><b>Deep Learning</b><a href="../learn/neural-networks/">Neurons, Layers &amp; Activations</a><a href="../learn/backpropagation/">Backpropagation</a><a href="../learn/training-tricks/">Training Deep Networks</a></div>
+    <div><b>Transformers &amp; LLMs</b><a href="../learn/tokenization/">Tokenization</a><a href="../learn/embeddings/">Embeddings &amp; Vector Similarity</a><a href="../learn/attention/">Self-Attention</a><a href="../learn/transformer/">The Transformer &amp; LLM Training</a><a href="../learn/sampling/">Decoding: Temperature, Top-k, Top-p</a></div>
+    <div><b>LLM Engineering</b><a href="../learn/prompting/">Prompt Engineering</a><a href="../learn/rag/">Retrieval-Augmented Generation (RAG)</a><a href="../learn/agents/">Tool Use &amp; Agents</a><a href="../learn/fine-tuning/">Fine-tuning &amp; LoRA</a><a href="../learn/evaluation/">Evaluating LLM Apps</a></div>
+    <div><b>AI in Production</b><a href="../learn/serving/">Serving: Latency &amp; Throughput</a><a href="../learn/cost/">Cost Optimization</a><a href="../learn/guardrails/">Safety &amp; Guardrails</a><a href="../learn/monitoring/">Observability &amp; Drift</a></div>
+    <div><b>Labs</b><a href="../labs/attention/">Self-Attention Visualizer</a><a href="../labs/cost/">LLM Cost &amp; Latency Estimator</a><a href="../labs/gradient/">Gradient Descent Playground</a><a href="../labs/metrics/">Precision, Recall &amp; Thresholds</a><a href="../labs/neural/">Neural Network Playground</a><a href="../labs/overfit/">Overfitting &amp; Regularization</a><a href="../labs/rag/">RAG Retrieval Lab</a><a href="../labs/sampling/">Temperature &amp; Sampling</a><a href="../labs/tokenizer/">BPE Tokenizer Lab</a></div>
+  </nav>
+  <p>⚠ AI Engineer Lab — © 2026 Hassan Tariq. Source code is copyright protected.</p>
+</footer>
+</body>
+</html>

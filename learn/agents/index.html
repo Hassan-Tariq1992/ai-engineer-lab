@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool Use &amp; Agents Explained Visually — Learn AI | AI Engineer Lab</title>
+<meta name="description" content="Let the LLM call functions, observe results and loop until the task is done. Free interactive LLM Engineering lesson with analogy, code, quiz.">
+<meta name="author" content="Hassan Tariq">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://hassan-tariq1992.github.io/ai-engineer-lab/learn/agents/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Engineer Lab">
+<meta property="og:title" content="Tool Use &amp; Agents Explained Visually — Learn AI | AI Engineer Lab">
+<meta property="og:description" content="Let the LLM call functions, observe results and loop until the task is done. Free interactive LLM Engineering lesson with analogy, code, quiz.">
+<meta property="og:url" content="https://hassan-tariq1992.github.io/ai-engineer-lab/learn/agents/">
+<meta property="og:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tool Use &amp; Agents Explained Visually — Learn AI | AI Engineer Lab">
+<meta name="twitter:description" content="Let the LLM call functions, observe results and loop until the task is done. Free interactive LLM Engineering lesson with analogy, code, quiz.">
+<meta name="twitter:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/styles.css?v=5">
+<script>try{var t=localStorage.getItem('ailab.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","LearningResource"],"headline":"Tool Use & Agents","description":"Let the LLM call functions, observe results and loop until the task is done.","author":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"publisher":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"datePublished":"2026-11-30","dateModified":"2026-11-30","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"Intermediate → Advanced","learningResourceType":"Lesson","about":["LLM Engineering","Artificial intelligence","Machine learning"],"mainEntityOfPage":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/agents/","image":"https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When should you prefer a fixed workflow over an autonomous agent?","acceptedAnswer":{"@type":"Answer","text":"When the steps are known and predictable. Workflows are cheaper, faster and easier to debug; agents are for open-ended paths."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn AI","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/"},{"@type":"ListItem","position":2,"name":"Tool Use & Agents","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/agents/"}]}</script>
+</head>
+<body>
+<header class="topbar">
+  <a href="../../" class="brand"><span class="brand-mark">◆</span> AI Engineer <b>Lab</b></a>
+  <nav class="topnav" style="display:flex">
+    <a href="../../learn/">Learn</a><a href="../../labs/">Labs</a><a href="../../#/studio">Design Studio</a><a href="../../interview/">Interview</a>
+  </nav>
+  <div class="topbar-right"><a class="btn small primary" style="white-space:nowrap" href="../../#/">Open the app</a></div>
+</header>
+<main class="main" style="padding-top:28px">
+<article class="container">
+  <div class="breadcrumb"><a href="../../learn/">Learn AI</a> · <a href="../../learn/#eng">LLM Engineering</a></div>
+  <h1>Tool Use &amp; Agents</h1>
+  <p class="lead">Let the LLM call functions, observe results and loop until the task is done.</p>
+  <div><span class="tag pro">✓ Acts in the world</span><span class="tag pro">✓ Flexible</span><span class="tag con">✗ Compounding errors</span><span class="tag con">✗ Cost &amp; latency of loops</span><span class="tag con">✗ Security (prompt injection)</span></div>
+  <div class="callout analogy"><div class="callout-title">💡 Analogy</div>A capable assistant with a phone and a laptop: they decide whom to call, read the answer, and decide the next step.</div>
+  
+      <h3>Tool calling</h3>
+      <p>You describe tools (name, description, JSON schema). The model returns a structured <i>tool call</i>; your code executes it and sends back the result.</p>
+      <h3>The agent loop</h3>
+      <pre><code>while not done:
+    response = llm(messages, tools)
+    if response.tool_calls:
+        results = run(response.tool_calls)
+        messages += [response, results]
+    else:
+        done = True</code></pre>
+      <h3>Design advice</h3>
+      <ul>
+        <li>Start with a <b>workflow</b> (fixed steps) — use an autonomous agent only when the path can't be predicted.</li>
+        <li>Write tool descriptions like docs for a new teammate.</li>
+        <li>Guardrails: max iterations, budget limits, human approval for risky actions.</li>
+        <li>Memory: short-term (conversation) vs long-term (vector store / files).</li>
+        <li><b>MCP</b> (Model Context Protocol) standardizes how tools and data sources connect to models.</li>
+      </ul>
+  <h2>Tool Use &amp; Agents in code</h2><pre><code>tools = [{
+  &quot;name&quot;: &quot;get_order_status&quot;,
+  &quot;description&quot;: &quot;Look up an order by ID. Use when the user asks where their order is.&quot;,
+  &quot;input_schema&quot;: {&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: {&quot;order_id&quot;: {&quot;type&quot;: &quot;string&quot;}}, &quot;required&quot;: [&quot;order_id&quot;]}
+}]
+resp = client.messages.create(model=MODEL, tools=tools, messages=messages, max_tokens=1024)</code></pre>
+  <div class="callout real"><div class="callout-title">🌍 Real world</div>Coding agents read files, run tests and fix failures in a loop — the test results are the &quot;observation&quot; that keeps them on track.</div>
+  
+  <h2>Check your understanding</h2>
+  <details class="qa"><summary>1. When should you prefer a fixed workflow over an autonomous agent?</summary><div class="qa-body"><p><b>Answer:</b> When the steps are known and predictable</p><p>Workflows are cheaper, faster and easier to debug; agents are for open-ended paths.</p></div></details>
+  <p style="margin-top:18px"><a class="btn primary" href="../../#/learn/agents">Take the interactive quiz &amp; track progress →</a></p>
+  <nav class="concept-footer">
+    <a class="btn ghost" href="../../learn/rag/">← Retrieval-Augmented Generation (RAG)</a>
+    <a class="btn ghost" href="../../learn/fine-tuning/">Fine-tuning &amp; LoRA →</a>
+  </nav>
+</article>
+</main>
+<footer class="site-footer seo-footer">
+  <nav class="seo-links">
+    <div><b>ML Foundations</b><a href="../../learn/what-is-ml/">What is Machine Learning?</a><a href="../../learn/linear-regression/">Linear Regression &amp; Loss</a><a href="../../learn/gradient-descent/">Gradient Descent</a><a href="../../learn/overfitting/">Overfitting &amp; Bias-Variance</a><a href="../../learn/classification-metrics/">Classification Metrics</a></div>
+    <div><b>Deep Learning</b><a href="../../learn/neural-networks/">Neurons, Layers &amp; Activations</a><a href="../../learn/backpropagation/">Backpropagation</a><a href="../../learn/training-tricks/">Training Deep Networks</a></div>
+    <div><b>Transformers &amp; LLMs</b><a href="../../learn/tokenization/">Tokenization</a><a href="../../learn/embeddings/">Embeddings &amp; Vector Similarity</a><a href="../../learn/attention/">Self-Attention</a><a href="../../learn/transformer/">The Transformer &amp; LLM Training</a><a href="../../learn/sampling/">Decoding: Temperature, Top-k, Top-p</a></div>
+    <div><b>LLM Engineering</b><a href="../../learn/prompting/">Prompt Engineering</a><a href="../../learn/rag/">Retrieval-Augmented Generation (RAG)</a><a href="../../learn/agents/">Tool Use &amp; Agents</a><a href="../../learn/fine-tuning/">Fine-tuning &amp; LoRA</a><a href="../../learn/evaluation/">Evaluating LLM Apps</a></div>
+    <div><b>AI in Production</b><a href="../../learn/serving/">Serving: Latency &amp; Throughput</a><a href="../../learn/cost/">Cost Optimization</a><a href="../../learn/guardrails/">Safety &amp; Guardrails</a><a href="../../learn/monitoring/">Observability &amp; Drift</a></div>
+    <div><b>Labs</b><a href="../../labs/attention/">Self-Attention Visualizer</a><a href="../../labs/cost/">LLM Cost &amp; Latency Estimator</a><a href="../../labs/gradient/">Gradient Descent Playground</a><a href="../../labs/metrics/">Precision, Recall &amp; Thresholds</a><a href="../../labs/neural/">Neural Network Playground</a><a href="../../labs/overfit/">Overfitting &amp; Regularization</a><a href="../../labs/rag/">RAG Retrieval Lab</a><a href="../../labs/sampling/">Temperature &amp; Sampling</a><a href="../../labs/tokenizer/">BPE Tokenizer Lab</a></div>
+  </nav>
+  <p>⚠ AI Engineer Lab — © 2026 Hassan Tariq. Source code is copyright protected.</p>
+</footer>
+</body>
+</html>

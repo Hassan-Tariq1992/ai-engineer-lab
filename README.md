@@ -27,3 +27,11 @@ Then open http://localhost:5173. You can also open `index.html` directly in a br
 - **Add a component or challenge:** edit `COMPONENTS` and `CHALLENGES` in `js/studio.js`. Each challenge check is one of `node`, `notnode`, `path`, `notpath`, `between`, or `latency`.
 
 Prices and speeds in the cost lab and the studio are illustrative. You can edit the prices in the cost lab to match your provider.
+
+## SEO pages
+
+Search engines can't index the app's `#/...` routes. So `scripts/build-seo.js` generates a real, crawlable page for every lesson (`learn/<id>/`), every lab (`labs/<id>/`), the hub pages and the interview FAQ. It also generates `sitemap.xml` and `robots.txt`, and updates the static link footer on the homepage. Every generated page includes canonical URLs, Open Graph/Twitter tags, and JSON-LD for Article, LearningResource, FAQPage, Course and BreadcrumbList. Re-run it after you change any content:
+
+```powershell
+node scripts/build-seo.js
+```

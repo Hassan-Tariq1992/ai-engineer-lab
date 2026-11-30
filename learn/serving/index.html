@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serving: Latency &amp; Throughput Explained Visually — Learn AI | AI Engineer Lab</title>
+<meta name="description" content="Streaming, batching, KV caching and quantization make LLMs fast and affordable to serve. Free interactive AI in Production lesson with analogy, code, quiz…">
+<meta name="author" content="Hassan Tariq">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://hassan-tariq1992.github.io/ai-engineer-lab/learn/serving/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Engineer Lab">
+<meta property="og:title" content="Serving: Latency &amp; Throughput Explained Visually — Learn AI | AI Engineer Lab">
+<meta property="og:description" content="Streaming, batching, KV caching and quantization make LLMs fast and affordable to serve. Free interactive AI in Production lesson with analogy, code, quiz…">
+<meta property="og:url" content="https://hassan-tariq1992.github.io/ai-engineer-lab/learn/serving/">
+<meta property="og:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Serving: Latency &amp; Throughput Explained Visually — Learn AI | AI Engineer Lab">
+<meta name="twitter:description" content="Streaming, batching, KV caching and quantization make LLMs fast and affordable to serve. Free interactive AI in Production lesson with analogy, code, quiz…">
+<meta name="twitter:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/styles.css?v=5">
+<script>try{var t=localStorage.getItem('ailab.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","LearningResource"],"headline":"Serving: Latency & Throughput","description":"Streaming, batching, KV caching and quantization make LLMs fast and affordable to serve.","author":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"publisher":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"datePublished":"2026-11-30","dateModified":"2026-11-30","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"Advanced","learningResourceType":"Lesson","about":["AI in Production","Artificial intelligence","Machine learning"],"mainEntityOfPage":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/serving/","image":"https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which change most reduces perceived latency in a chat UI?","acceptedAnswer":{"@type":"Answer","text":"Streaming tokens. Streaming shows the first token quickly instead of waiting for the full response."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn AI","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/"},{"@type":"ListItem","position":2,"name":"Serving: Latency & Throughput","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/serving/"}]}</script>
+</head>
+<body>
+<header class="topbar">
+  <a href="../../" class="brand"><span class="brand-mark">◆</span> AI Engineer <b>Lab</b></a>
+  <nav class="topnav" style="display:flex">
+    <a href="../../learn/">Learn</a><a href="../../labs/">Labs</a><a href="../../#/studio">Design Studio</a><a href="../../interview/">Interview</a>
+  </nav>
+  <div class="topbar-right"><a class="btn small primary" style="white-space:nowrap" href="../../#/">Open the app</a></div>
+</header>
+<main class="main" style="padding-top:28px">
+<article class="container">
+  <div class="breadcrumb"><a href="../../learn/">Learn AI</a> · <a href="../../learn/#prod">AI in Production</a></div>
+  <h1>Serving: Latency &amp; Throughput</h1>
+  <p class="lead">Streaming, batching, KV caching and quantization make LLMs fast and affordable to serve.</p>
+  <div><span class="tag pro">✓ Streaming = better UX</span><span class="tag pro">✓ Routing saves $$</span><span class="tag con">✗ Quantization can hurt quality</span></div>
+  <div class="callout analogy"><div class="callout-title">💡 Analogy</div>A restaurant kitchen: batching = cooking many orders together, KV cache = prepped ingredients, quantization = a smaller but faster oven.</div>
+  
+      <h3>Latency metrics</h3>
+      <ul>
+        <li><b>TTFT</b> — time to first token (driven by prefill / prompt length and queueing).</li>
+        <li><b>TPOT / ITL</b> — time per output token (driven by model size & decode speed).</li>
+        <li>Total ≈ TTFT + output_tokens × TPOT.</li>
+      </ul>
+      <h3>Techniques</h3>
+      <ul>
+        <li><b>Streaming</b> — show tokens as they arrive; perceived latency drops dramatically.</li>
+        <li><b>Continuous batching</b> — serve many requests at once on a GPU (vLLM, TGI).</li>
+        <li><b>Quantization</b> — 8-bit / 4-bit weights; less memory, faster, small quality loss.</li>
+        <li><b>Speculative decoding</b> — a small draft model proposes tokens, the large one verifies.</li>
+        <li><b>Model routing</b> — send easy requests to a small, cheap model.</li>
+        <li><b>Prompt caching</b> — reuse processed long prefixes (system prompts, docs).</li>
+      </ul>
+  <h2>Serving: Latency &amp; Throughput in code</h2><pre><code>with client.messages.stream(model=MODEL, max_tokens=1024, messages=msgs) as stream:
+    for text in stream.text_stream:
+        print(text, end=&quot;&quot;, flush=True)   # user sees output immediately</code></pre>
+  <div class="callout real"><div class="callout-title">🌍 Real world</div>Chat products stream responses because users perceive a 300 ms TTFT as &quot;instant&quot; even if the full answer takes 10 s.</div>
+  <a class="card link" href="../../#/lab/cost" style="margin:24px 0;display:flex;gap:16px;align-items:center"><span style="font-size:34px">💸</span><div><div class="callout-title">Practice in the interactive lab</div><h3 style="margin:0">LLM Cost &amp; Latency Estimator</h3><div class="small muted">Model a production LLM feature: tokens, caching, routing and streaming → monthly cost and latency.</div></div><span style="margin-left:auto;font-size:22px">→</span></a>
+  <h2>Check your understanding</h2>
+  <details class="qa"><summary>1. Which change most reduces perceived latency in a chat UI?</summary><div class="qa-body"><p><b>Answer:</b> Streaming tokens</p><p>Streaming shows the first token quickly instead of waiting for the full response.</p></div></details>
+  <p style="margin-top:18px"><a class="btn primary" href="../../#/learn/serving">Take the interactive quiz &amp; track progress →</a></p>
+  <nav class="concept-footer">
+    <a class="btn ghost" href="../../learn/evaluation/">← Evaluating LLM Apps</a>
+    <a class="btn ghost" href="../../learn/cost/">Cost Optimization →</a>
+  </nav>
+</article>
+</main>
+<footer class="site-footer seo-footer">
+  <nav class="seo-links">
+    <div><b>ML Foundations</b><a href="../../learn/what-is-ml/">What is Machine Learning?</a><a href="../../learn/linear-regression/">Linear Regression &amp; Loss</a><a href="../../learn/gradient-descent/">Gradient Descent</a><a href="../../learn/overfitting/">Overfitting &amp; Bias-Variance</a><a href="../../learn/classification-metrics/">Classification Metrics</a></div>
+    <div><b>Deep Learning</b><a href="../../learn/neural-networks/">Neurons, Layers &amp; Activations</a><a href="../../learn/backpropagation/">Backpropagation</a><a href="../../learn/training-tricks/">Training Deep Networks</a></div>
+    <div><b>Transformers &amp; LLMs</b><a href="../../learn/tokenization/">Tokenization</a><a href="../../learn/embeddings/">Embeddings &amp; Vector Similarity</a><a href="../../learn/attention/">Self-Attention</a><a href="../../learn/transformer/">The Transformer &amp; LLM Training</a><a href="../../learn/sampling/">Decoding: Temperature, Top-k, Top-p</a></div>
+    <div><b>LLM Engineering</b><a href="../../learn/prompting/">Prompt Engineering</a><a href="../../learn/rag/">Retrieval-Augmented Generation (RAG)</a><a href="../../learn/agents/">Tool Use &amp; Agents</a><a href="../../learn/fine-tuning/">Fine-tuning &amp; LoRA</a><a href="../../learn/evaluation/">Evaluating LLM Apps</a></div>
+    <div><b>AI in Production</b><a href="../../learn/serving/">Serving: Latency &amp; Throughput</a><a href="../../learn/cost/">Cost Optimization</a><a href="../../learn/guardrails/">Safety &amp; Guardrails</a><a href="../../learn/monitoring/">Observability &amp; Drift</a></div>
+    <div><b>Labs</b><a href="../../labs/attention/">Self-Attention Visualizer</a><a href="../../labs/cost/">LLM Cost &amp; Latency Estimator</a><a href="../../labs/gradient/">Gradient Descent Playground</a><a href="../../labs/metrics/">Precision, Recall &amp; Thresholds</a><a href="../../labs/neural/">Neural Network Playground</a><a href="../../labs/overfit/">Overfitting &amp; Regularization</a><a href="../../labs/rag/">RAG Retrieval Lab</a><a href="../../labs/sampling/">Temperature &amp; Sampling</a><a href="../../labs/tokenizer/">BPE Tokenizer Lab</a></div>
+  </nav>
+  <p>⚠ AI Engineer Lab — © 2026 Hassan Tariq. Source code is copyright protected.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retrieval-Augmented Generation (RAG) Explained Visually — Learn AI | AI Engineer Lab</title>
+<meta name="description" content="Retrieve relevant documents at query time and put them in the prompt so the LLM answers from your data. Free interactive LLM Engineering lesson with…">
+<meta name="author" content="Hassan Tariq">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://hassan-tariq1992.github.io/ai-engineer-lab/learn/rag/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Engineer Lab">
+<meta property="og:title" content="Retrieval-Augmented Generation (RAG) Explained Visually — Learn AI | AI Engineer Lab">
+<meta property="og:description" content="Retrieve relevant documents at query time and put them in the prompt so the LLM answers from your data. Free interactive LLM Engineering lesson with…">
+<meta property="og:url" content="https://hassan-tariq1992.github.io/ai-engineer-lab/learn/rag/">
+<meta property="og:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Retrieval-Augmented Generation (RAG) Explained Visually — Learn AI | AI Engineer Lab">
+<meta name="twitter:description" content="Retrieve relevant documents at query time and put them in the prompt so the LLM answers from your data. Free interactive LLM Engineering lesson with…">
+<meta name="twitter:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/styles.css?v=5">
+<script>try{var t=localStorage.getItem('ailab.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","LearningResource"],"headline":"Retrieval-Augmented Generation (RAG)","description":"Retrieve relevant documents at query time and put them in the prompt so the LLM answers from your data.","author":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"publisher":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"datePublished":"2026-11-30","dateModified":"2026-11-30","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"Intermediate → Advanced","learningResourceType":"Lesson","about":["LLM Engineering","Artificial intelligence","Machine learning"],"mainEntityOfPage":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/rag/","image":"https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Your RAG bot gives wrong answers. The right chunk is not in the top-k results. What should you fix first?","acceptedAnswer":{"@type":"Answer","text":"Improve retrieval (chunking, hybrid search, reranking). If the evidence never reaches the prompt, no LLM can answer correctly."}},{"@type":"Question","name":"What does a reranker do?","acceptedAnswer":{"@type":"Answer","text":"Re-scores retrieved candidates more precisely. A cross-encoder reads query and chunk together for a more accurate relevance score than vector similarity alone."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn AI","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/"},{"@type":"ListItem","position":2,"name":"Retrieval-Augmented Generation (RAG)","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/rag/"}]}</script>
+</head>
+<body>
+<header class="topbar">
+  <a href="../../" class="brand"><span class="brand-mark">◆</span> AI Engineer <b>Lab</b></a>
+  <nav class="topnav" style="display:flex">
+    <a href="../../learn/">Learn</a><a href="../../labs/">Labs</a><a href="../../#/studio">Design Studio</a><a href="../../interview/">Interview</a>
+  </nav>
+  <div class="topbar-right"><a class="btn small primary" style="white-space:nowrap" href="../../#/">Open the app</a></div>
+</header>
+<main class="main" style="padding-top:28px">
+<article class="container">
+  <div class="breadcrumb"><a href="../../learn/">Learn AI</a> · <a href="../../learn/#eng">LLM Engineering</a></div>
+  <h1>Retrieval-Augmented Generation (RAG)</h1>
+  <p class="lead">Retrieve relevant documents at query time and put them in the prompt so the LLM answers from your data.</p>
+  <div><span class="tag pro">✓ Fresh, private knowledge</span><span class="tag pro">✓ Citations</span><span class="tag con">✗ Retrieval misses = wrong answers</span><span class="tag con">✗ More moving parts</span></div>
+  <div class="callout analogy"><div class="callout-title">💡 Analogy</div>An open-book exam: rather than memorizing everything, the student looks up the right pages before answering.</div>
+  
+      <h3>Two pipelines</h3>
+      <p><b>Indexing (offline)</b>: load docs → clean → <b>chunk</b> → embed → store in a vector DB (+ metadata).</p>
+      <p><b>Query (online)</b>: embed question → retrieve top-k chunks → (rerank) → build prompt → LLM → answer with citations.</p>
+      <h3>Knobs that matter</h3>
+      <ul>
+        <li><b>Chunk size & overlap</b> — too small loses context, too big dilutes relevance and wastes tokens.</li>
+        <li><b>top-k</b> — more chunks = better recall but more noise and cost.</li>
+        <li><b>Hybrid search</b> — combine keyword (BM25) and vector search.</li>
+        <li><b>Reranking</b> — a cross-encoder re-scores the candidates for precision.</li>
+        <li><b>Query rewriting</b> — turn conversational follow-ups into standalone queries.</li>
+      </ul>
+      <h3>Evaluate the two halves separately</h3>
+      <p>Retrieval: recall@k, MRR. Generation: faithfulness (grounded in context?) and answer relevance.</p>
+  <h2>Retrieval-Augmented Generation (RAG) in code</h2><pre><code>chunks = splitter.split(docs, chunk_size=500, overlap=50)
+index.add([embed(c.text) for c in chunks], metadata=chunks)
+
+def answer(q):
+    hits = index.search(embed(q), k=20)
+    hits = reranker.rerank(q, hits)[:5]
+    ctx = &quot;\n&quot;.join(f&quot;[{h.id}] {h.text}&quot; for h in hits)
+    return llm(f&quot;Use only these sources:\n{ctx}\n\nQ: {q}&quot;)</code></pre>
+  <div class="callout real"><div class="callout-title">🌍 Real world</div>Most enterprise &quot;chat with your docs&quot; products are RAG systems; the majority of failures trace back to retrieval, not the LLM.</div>
+  <a class="card link" href="../../#/lab/rag" style="margin:24px 0;display:flex;gap:16px;align-items:center"><span style="font-size:34px">📚</span><div><div class="callout-title">Practice in the interactive lab</div><h3 style="margin:0">RAG Retrieval Lab</h3><div class="small muted">Tune chunk size, overlap, top-k and search type. See which chunks reach the prompt — and which answers get lost.</div></div><span style="margin-left:auto;font-size:22px">→</span></a>
+  <h2>Check your understanding</h2>
+  <details class="qa"><summary>1. Your RAG bot gives wrong answers. The right chunk is not in the top-k results. What should you fix first?</summary><div class="qa-body"><p><b>Answer:</b> Improve retrieval (chunking, hybrid search, reranking)</p><p>If the evidence never reaches the prompt, no LLM can answer correctly.</p></div></details>
+  <details class="qa"><summary>2. What does a reranker do?</summary><div class="qa-body"><p><b>Answer:</b> Re-scores retrieved candidates more precisely</p><p>A cross-encoder reads query and chunk together for a more accurate relevance score than vector similarity alone.</p></div></details>
+  <p style="margin-top:18px"><a class="btn primary" href="../../#/learn/rag">Take the interactive quiz &amp; track progress →</a></p>
+  <nav class="concept-footer">
+    <a class="btn ghost" href="../../learn/prompting/">← Prompt Engineering</a>
+    <a class="btn ghost" href="../../learn/agents/">Tool Use &amp; Agents →</a>
+  </nav>
+</article>
+</main>
+<footer class="site-footer seo-footer">
+  <nav class="seo-links">
+    <div><b>ML Foundations</b><a href="../../learn/what-is-ml/">What is Machine Learning?</a><a href="../../learn/linear-regression/">Linear Regression &amp; Loss</a><a href="../../learn/gradient-descent/">Gradient Descent</a><a href="../../learn/overfitting/">Overfitting &amp; Bias-Variance</a><a href="../../learn/classification-metrics/">Classification Metrics</a></div>
+    <div><b>Deep Learning</b><a href="../../learn/neural-networks/">Neurons, Layers &amp; Activations</a><a href="../../learn/backpropagation/">Backpropagation</a><a href="../../learn/training-tricks/">Training Deep Networks</a></div>
+    <div><b>Transformers &amp; LLMs</b><a href="../../learn/tokenization/">Tokenization</a><a href="../../learn/embeddings/">Embeddings &amp; Vector Similarity</a><a href="../../learn/attention/">Self-Attention</a><a href="../../learn/transformer/">The Transformer &amp; LLM Training</a><a href="../../learn/sampling/">Decoding: Temperature, Top-k, Top-p</a></div>
+    <div><b>LLM Engineering</b><a href="../../learn/prompting/">Prompt Engineering</a><a href="../../learn/rag/">Retrieval-Augmented Generation (RAG)</a><a href="../../learn/agents/">Tool Use &amp; Agents</a><a href="../../learn/fine-tuning/">Fine-tuning &amp; LoRA</a><a href="../../learn/evaluation/">Evaluating LLM Apps</a></div>
+    <div><b>AI in Production</b><a href="../../learn/serving/">Serving: Latency &amp; Throughput</a><a href="../../learn/cost/">Cost Optimization</a><a href="../../learn/guardrails/">Safety &amp; Guardrails</a><a href="../../learn/monitoring/">Observability &amp; Drift</a></div>
+    <div><b>Labs</b><a href="../../labs/attention/">Self-Attention Visualizer</a><a href="../../labs/cost/">LLM Cost &amp; Latency Estimator</a><a href="../../labs/gradient/">Gradient Descent Playground</a><a href="../../labs/metrics/">Precision, Recall &amp; Thresholds</a><a href="../../labs/neural/">Neural Network Playground</a><a href="../../labs/overfit/">Overfitting &amp; Regularization</a><a href="../../labs/rag/">RAG Retrieval Lab</a><a href="../../labs/sampling/">Temperature &amp; Sampling</a><a href="../../labs/tokenizer/">BPE Tokenizer Lab</a></div>
+  </nav>
+  <p>⚠ AI Engineer Lab — © 2026 Hassan Tariq. Source code is copyright protected.</p>
+</footer>
+</body>
+</html>
