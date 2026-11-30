@@ -268,3 +268,5 @@ table.data td.num { font-family: var(--mono); text-align: right; }
   .pal-item { white-space: nowrap; margin: 0; }
   .xp-pill { display: none; }
 }
+
+.site-footer { border-top: 1px solid var(--border); background: var(--bg-2); color: var(--muted); text-align: center; font-size: 13px; padding: 14px 16px; }
