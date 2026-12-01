@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gradient Descent Explained Visually — Learn AI | AI Engineer Lab</title>
-<meta name="description" content="Walk downhill on the loss surface, one small step at a time, using the gradient as a compass. Free interactive ML Foundations lesson with analogy, code,…">
+<meta name="description" content="The way models learn: take small steps downhill until the error is as low as possible. Free interactive ML Foundations lesson with analogy, code, quiz and a…">
 <meta name="author" content="Hassan Tariq">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://hassan-tariq1992.github.io/ai-engineer-lab/learn/gradient-descent/">
@@ -12,19 +12,19 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AI Engineer Lab">
 <meta property="og:title" content="Gradient Descent Explained Visually — Learn AI | AI Engineer Lab">
-<meta property="og:description" content="Walk downhill on the loss surface, one small step at a time, using the gradient as a compass. Free interactive ML Foundations lesson with analogy, code,…">
+<meta property="og:description" content="The way models learn: take small steps downhill until the error is as low as possible. Free interactive ML Foundations lesson with analogy, code, quiz and a…">
 <meta property="og:url" content="https://hassan-tariq1992.github.io/ai-engineer-lab/learn/gradient-descent/">
 <meta property="og:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Gradient Descent Explained Visually — Learn AI | AI Engineer Lab">
-<meta name="twitter:description" content="Walk downhill on the loss surface, one small step at a time, using the gradient as a compass. Free interactive ML Foundations lesson with analogy, code,…">
+<meta name="twitter:description" content="The way models learn: take small steps downhill until the error is as low as possible. Free interactive ML Foundations lesson with analogy, code, quiz and a…">
 <meta name="twitter:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/styles.css?v=5">
+<link rel="stylesheet" href="../../css/styles.css?v=6">
 <script>try{var t=localStorage.getItem('ailab.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","LearningResource"],"headline":"Gradient Descent","description":"Walk downhill on the loss surface, one small step at a time, using the gradient as a compass.","author":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"publisher":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"datePublished":"2026-11-30","dateModified":"2026-11-30","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"Beginner","learningResourceType":"Lesson","about":["ML Foundations","Artificial intelligence","Machine learning"],"mainEntityOfPage":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/gradient-descent/","image":"https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Your training loss suddenly becomes NaN. Most likely cause?","acceptedAnswer":{"@type":"Answer","text":"Learning rate too large. A large learning rate overshoots, the loss grows each step and eventually overflows."}},{"@type":"Question","name":"What does momentum do?","acceptedAnswer":{"@type":"Answer","text":"Accumulates past gradients to smooth and accelerate updates. Momentum keeps a velocity term, damping oscillation in steep directions and speeding up along consistent ones."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","LearningResource"],"headline":"Gradient Descent","description":"The way models learn: take small steps downhill until the error is as low as possible.","author":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"publisher":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"datePublished":"2026-11-30","dateModified":"2026-12-01","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"Beginner","learningResourceType":"Lesson","about":["ML Foundations","Artificial intelligence","Machine learning"],"mainEntityOfPage":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/gradient-descent/","image":"https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Your training error suddenly becomes huge or \"NaN\". Most likely cause?","acceptedAnswer":{"@type":"Answer","text":"Learning rate too big. Steps that are too big overshoot the bottom, and the error grows with every step."}},{"@type":"Question","name":"What is the learning rate?","acceptedAnswer":{"@type":"Answer","text":"The size of each step. The learning rate controls how big each downhill step is."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn AI","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/"},{"@type":"ListItem","position":2,"name":"Gradient Descent","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/gradient-descent/"}]}</script>
 </head>
 <body>
@@ -39,51 +39,47 @@
 <article class="container">
   <div class="breadcrumb"><a href="../../learn/">Learn AI</a> · <a href="../../learn/#ml">ML Foundations</a></div>
   <h1>Gradient Descent</h1>
-  <p class="lead">Walk downhill on the loss surface, one small step at a time, using the gradient as a compass.</p>
-  <div><span class="tag pro">✓ Scales to billions of params</span><span class="tag pro">✓ Simple</span><span class="tag con">✗ Sensitive to learning rate</span><span class="tag con">✗ Can get stuck (local minima, saddles)</span></div>
-  <div class="callout analogy"><div class="callout-title">💡 Analogy</div>You&#39;re on a foggy mountain and want to reach the valley. You feel the slope under your feet and step downhill. The learning rate is your stride length.</div>
+  <p class="lead">The way models learn: take small steps downhill until the error is as low as possible.</p>
+  <div><span class="tag pro">✓ Works for huge models</span><span class="tag pro">✓ Simple idea</span><span class="tag con">✗ Learning rate must be tuned</span></div>
+  <div class="callout analogy"><div class="callout-title">💡 Analogy</div>You&#39;re on a foggy hill and want to reach the bottom. You can&#39;t see far, so you feel which way the ground slopes and take a small step downhill. Repeat.</div>
   
-      <p>The <b>gradient</b> ∇L tells you the direction of steepest <i>increase</i> of the loss. So we step the opposite way:</p>
-      <pre><code>θ ← θ − η · ∇L(θ)</code></pre>
-      <h3>The learning rate η</h3>
-      <ul>
-        <li><b>Too small</b> → painfully slow, may stall.</li>
-        <li><b>Too large</b> → overshoots, oscillates, or diverges (loss explodes to NaN).</li>
-        <li><b>Just right</b> → fast, smooth convergence. Schedules (warmup + decay) help.</li>
-      </ul>
-      <h3>Variants</h3>
-      <ul>
-        <li><b>Batch GD</b> — use all data per step. Accurate but slow.</li>
-        <li><b>Stochastic / mini-batch GD</b> — use a small random batch. Noisy but fast; the noise even helps escape bad spots.</li>
-        <li><b>Momentum</b> — keep a running velocity, like a ball rolling downhill; smooths out zig-zags.</li>
-        <li><b>Adam</b> — momentum + per-parameter adaptive step sizes. The default for deep learning and LLMs.</li>
-      </ul>
-  <h2>Gradient Descent in code</h2><pre><code>import torch
-opt = torch.optim.AdamW(model.parameters(), lr=3e-4)
-for x, y in loader:                  # mini-batches
-    loss = loss_fn(model(x), y)
-    opt.zero_grad()
-    loss.backward()                  # compute gradients
-    opt.step()                       # θ ← θ − η·update</code></pre>
-  <div class="callout real"><div class="callout-title">🌍 Real world</div>GPT-class models are trained with AdamW plus a warmup-then-cosine-decay learning rate schedule over trillions of tokens.</div>
+  <h2>🎯 The big idea</h2><p>Training a model means making the loss (error) small. <b>Gradient descent</b> is how we do it. The <b>gradient</b> is just "which direction makes the error go up". We step the opposite way — downhill.</p>
+  <h2>🪜 How it works</h2><ol><li>Start the model with random settings.</li><li>Measure the error.</li><li>Work out which direction lowers the error (the gradient tells us).</li><li>Take a small step that way. The step size is called the <b>learning rate</b>.</li><li>Repeat thousands of times until the error stops dropping.</li></ol>
+  <h2>🧩 Example</h2><p>The <b>learning rate</b> is the most important setting:</p>
+       <ul>
+         <li><b>Too small</b> — tiny steps, training takes forever. 🐌</li>
+         <li><b>Too big</b> — you jump over the bottom and bounce around, or the error explodes. 💥</li>
+         <li><b>Just right</b> — smooth and quick. ✅</li>
+       </ul>
+       <p>Helpful extras: <b>momentum</b> (keep rolling in the same direction, like a ball) and <b>Adam</b> (a smart version that adjusts step sizes automatically — the default for training LLMs).</p>
+  
+  <h2>📌 Remember</h2><ul><li>Gradient descent = "keep stepping downhill on the error".</li><li>Learning rate = step size. Too big breaks training, too small is slow.</li><li>Try it in the lab — it makes this click instantly.</li></ul>
+  <h2>Gradient Descent in code</h2><pre><code># PyTorch does the maths for you
+optimizer = torch.optim.Adam(model.parameters(), lr=0.001)  # lr = learning rate
+for batch_x, batch_y in data:
+    loss = loss_fn(model(batch_x), batch_y)  # 1. how wrong?
+    optimizer.zero_grad()
+    loss.backward()                          # 2. which way is downhill?
+    optimizer.step()                         # 3. take a step</code></pre>
+  <div class="callout real"><div class="callout-title">🌍 Real world</div>Every LLM, including ChatGPT and Claude, was trained with a version of gradient descent.</div>
   <a class="card link" href="../../#/lab/gradient" style="margin:24px 0;display:flex;gap:16px;align-items:center"><span style="font-size:34px">⛰️</span><div><div class="callout-title">Practice in the interactive lab</div><h3 style="margin:0">Gradient Descent Playground</h3><div class="small muted">Drop a ball on a loss surface and tune learning rate &amp; momentum to reach the minimum.</div></div><span style="margin-left:auto;font-size:22px">→</span></a>
   <h2>Check your understanding</h2>
-  <details class="qa"><summary>1. Your training loss suddenly becomes NaN. Most likely cause?</summary><div class="qa-body"><p><b>Answer:</b> Learning rate too large</p><p>A large learning rate overshoots, the loss grows each step and eventually overflows.</p></div></details>
-  <details class="qa"><summary>2. What does momentum do?</summary><div class="qa-body"><p><b>Answer:</b> Accumulates past gradients to smooth and accelerate updates</p><p>Momentum keeps a velocity term, damping oscillation in steep directions and speeding up along consistent ones.</p></div></details>
+  <details class="qa"><summary>1. Your training error suddenly becomes huge or &quot;NaN&quot;. Most likely cause?</summary><div class="qa-body"><p><b>Answer:</b> Learning rate too big</p><p>Steps that are too big overshoot the bottom, and the error grows with every step.</p></div></details>
+  <details class="qa"><summary>2. What is the learning rate?</summary><div class="qa-body"><p><b>Answer:</b> The size of each step</p><p>The learning rate controls how big each downhill step is.</p></div></details>
   <p style="margin-top:18px"><a class="btn primary" href="../../#/learn/gradient-descent">Take the interactive quiz &amp; track progress →</a></p>
   <nav class="concept-footer">
     <a class="btn ghost" href="../../learn/linear-regression/">← Linear Regression &amp; Loss</a>
-    <a class="btn ghost" href="../../learn/overfitting/">Overfitting &amp; Bias-Variance →</a>
+    <a class="btn ghost" href="../../learn/overfitting/">Overfitting →</a>
   </nav>
 </article>
 </main>
 <footer class="site-footer seo-footer">
   <nav class="seo-links">
-    <div><b>ML Foundations</b><a href="../../learn/what-is-ml/">What is Machine Learning?</a><a href="../../learn/linear-regression/">Linear Regression &amp; Loss</a><a href="../../learn/gradient-descent/">Gradient Descent</a><a href="../../learn/overfitting/">Overfitting &amp; Bias-Variance</a><a href="../../learn/classification-metrics/">Classification Metrics</a></div>
-    <div><b>Deep Learning</b><a href="../../learn/neural-networks/">Neurons, Layers &amp; Activations</a><a href="../../learn/backpropagation/">Backpropagation</a><a href="../../learn/training-tricks/">Training Deep Networks</a></div>
-    <div><b>Transformers &amp; LLMs</b><a href="../../learn/tokenization/">Tokenization</a><a href="../../learn/embeddings/">Embeddings &amp; Vector Similarity</a><a href="../../learn/attention/">Self-Attention</a><a href="../../learn/transformer/">The Transformer &amp; LLM Training</a><a href="../../learn/sampling/">Decoding: Temperature, Top-k, Top-p</a></div>
-    <div><b>LLM Engineering</b><a href="../../learn/prompting/">Prompt Engineering</a><a href="../../learn/rag/">Retrieval-Augmented Generation (RAG)</a><a href="../../learn/agents/">Tool Use &amp; Agents</a><a href="../../learn/fine-tuning/">Fine-tuning &amp; LoRA</a><a href="../../learn/evaluation/">Evaluating LLM Apps</a></div>
-    <div><b>AI in Production</b><a href="../../learn/serving/">Serving: Latency &amp; Throughput</a><a href="../../learn/cost/">Cost Optimization</a><a href="../../learn/guardrails/">Safety &amp; Guardrails</a><a href="../../learn/monitoring/">Observability &amp; Drift</a></div>
+    <div><b>ML Foundations</b><a href="../../learn/what-is-ml/">What is Machine Learning?</a><a href="../../learn/linear-regression/">Linear Regression &amp; Loss</a><a href="../../learn/gradient-descent/">Gradient Descent</a><a href="../../learn/overfitting/">Overfitting</a><a href="../../learn/classification-metrics/">Precision &amp; Recall</a></div>
+    <div><b>Deep Learning</b><a href="../../learn/neural-networks/">Neural Networks</a><a href="../../learn/backpropagation/">Backpropagation</a><a href="../../learn/training-tricks/">Training Tips</a></div>
+    <div><b>Transformers &amp; LLMs</b><a href="../../learn/tokenization/">Tokens</a><a href="../../learn/embeddings/">Embeddings</a><a href="../../learn/attention/">Attention</a><a href="../../learn/transformer/">How LLMs Are Made</a><a href="../../learn/sampling/">Temperature</a></div>
+    <div><b>LLM Engineering</b><a href="../../learn/prompting/">Prompt Engineering</a><a href="../../learn/rag/">RAG: Chatbots That Know Your Documents</a><a href="../../learn/agents/">Tools &amp; Agents</a><a href="../../learn/fine-tuning/">Fine-tuning: Training on Your Data</a><a href="../../learn/evaluation/">Testing Your Chatbot</a></div>
+    <div><b>AI in Production</b><a href="../../learn/serving/">Making It Fast</a><a href="../../learn/cost/">Keeping Costs Down</a><a href="../../learn/guardrails/">Safety &amp; Guardrails</a><a href="../../learn/monitoring/">Monitoring Your Chatbot</a></div>
     <div><b>Labs</b><a href="../../labs/attention/">Self-Attention Visualizer</a><a href="../../labs/cost/">LLM Cost &amp; Latency Estimator</a><a href="../../labs/gradient/">Gradient Descent Playground</a><a href="../../labs/metrics/">Precision, Recall &amp; Thresholds</a><a href="../../labs/neural/">Neural Network Playground</a><a href="../../labs/overfit/">Overfitting &amp; Regularization</a><a href="../../labs/rag/">RAG Retrieval Lab</a><a href="../../labs/sampling/">Temperature &amp; Sampling</a><a href="../../labs/tokenizer/">BPE Tokenizer Lab</a></div>
   </nav>
   <p>⚠ AI Engineer Lab — © 2026 Hassan Tariq. Source code is copyright protected.</p>

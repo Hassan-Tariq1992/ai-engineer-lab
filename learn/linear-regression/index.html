@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Linear Regression &amp; Loss Explained Visually — Learn AI | AI Engineer Lab</title>
-<meta name="description" content="Fit a straight line through data by minimizing the mean squared error. Free interactive ML Foundations lesson with analogy, code, quiz and a hands-on lab.">
+<meta name="description" content="Draw the best straight line through your data, and measure how wrong the line is with a &quot;loss&quot; number. Free interactive ML Foundations lesson with analogy,…">
 <meta name="author" content="Hassan Tariq">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://hassan-tariq1992.github.io/ai-engineer-lab/learn/linear-regression/">
@@ -12,19 +12,19 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AI Engineer Lab">
 <meta property="og:title" content="Linear Regression &amp; Loss Explained Visually — Learn AI | AI Engineer Lab">
-<meta property="og:description" content="Fit a straight line through data by minimizing the mean squared error. Free interactive ML Foundations lesson with analogy, code, quiz and a hands-on lab.">
+<meta property="og:description" content="Draw the best straight line through your data, and measure how wrong the line is with a &quot;loss&quot; number. Free interactive ML Foundations lesson with analogy,…">
 <meta property="og:url" content="https://hassan-tariq1992.github.io/ai-engineer-lab/learn/linear-regression/">
 <meta property="og:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Linear Regression &amp; Loss Explained Visually — Learn AI | AI Engineer Lab">
-<meta name="twitter:description" content="Fit a straight line through data by minimizing the mean squared error. Free interactive ML Foundations lesson with analogy, code, quiz and a hands-on lab.">
+<meta name="twitter:description" content="Draw the best straight line through your data, and measure how wrong the line is with a &quot;loss&quot; number. Free interactive ML Foundations lesson with analogy,…">
 <meta name="twitter:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/styles.css?v=5">
+<link rel="stylesheet" href="../../css/styles.css?v=6">
 <script>try{var t=localStorage.getItem('ailab.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","LearningResource"],"headline":"Linear Regression & Loss","description":"Fit a straight line through data by minimizing the mean squared error.","author":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"publisher":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"datePublished":"2026-11-30","dateModified":"2026-11-30","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"Beginner","learningResourceType":"Lesson","about":["ML Foundations","Artificial intelligence","Machine learning"],"mainEntityOfPage":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/linear-regression/","image":"https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is MSE more sensitive to outliers than MAE?","acceptedAnswer":{"@type":"Answer","text":"Errors are squared, so large errors dominate. An error of 10 contributes 100 to MSE but only 10 to MAE."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","LearningResource"],"headline":"Linear Regression & Loss","description":"Draw the best straight line through your data, and measure how wrong the line is with a \"loss\" number.","author":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"publisher":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"datePublished":"2026-11-30","dateModified":"2026-12-01","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"Beginner","learningResourceType":"Lesson","about":["ML Foundations","Artificial intelligence","Machine learning"],"mainEntityOfPage":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/linear-regression/","image":"https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does the \"loss\" tell you?","acceptedAnswer":{"@type":"Answer","text":"How wrong the model's predictions are. Loss is a single number measuring how far predictions are from the real answers. Training tries to make it small."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn AI","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/"},{"@type":"ListItem","position":2,"name":"Linear Regression & Loss","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/linear-regression/"}]}</script>
 </head>
 <body>
@@ -39,32 +39,27 @@
 <article class="container">
   <div class="breadcrumb"><a href="../../learn/">Learn AI</a> · <a href="../../learn/#ml">ML Foundations</a></div>
   <h1>Linear Regression &amp; Loss</h1>
-  <p class="lead">Fit a straight line through data by minimizing the mean squared error.</p>
-  <div><span class="tag pro">✓ Interpretable</span><span class="tag pro">✓ Fast</span><span class="tag con">✗ Only linear patterns</span><span class="tag con">✗ Outlier-sensitive (MSE)</span></div>
-  <div class="callout analogy"><div class="callout-title">💡 Analogy</div>Stretching a rubber band through a scatter of pins so the total &quot;pull&quot; (error) from all pins is as small as possible.</div>
+  <p class="lead">Draw the best straight line through your data, and measure how wrong the line is with a &quot;loss&quot; number.</p>
+  <div><span class="tag pro">✓ Very simple</span><span class="tag pro">✓ Easy to explain</span><span class="tag con">✗ Only straight-line patterns</span></div>
+  <div class="callout analogy"><div class="callout-title">💡 Analogy</div>Laying a ruler across a scatter of dots so it sits as close as possible to all of them.</div>
   
-      <p>The simplest model: <code>ŷ = w·x + b</code>. Two parameters — slope <b>w</b> and intercept <b>b</b>.</p>
-      <h3>Measuring wrongness: the loss function</h3>
-      <p><b>Mean Squared Error</b>: <code>MSE = (1/n) Σ (yᵢ − ŷᵢ)²</code>. Squaring punishes big misses much more than small ones and makes the loss smooth, which is great for optimization.</p>
-      <ul>
-        <li><b>MSE</b> — regression default; sensitive to outliers.</li>
-        <li><b>MAE</b> — absolute error; robust to outliers.</li>
-        <li><b>Cross-entropy</b> — for classification (and next-token prediction in LLMs).</li>
-      </ul>
-      <p>Every model you will ever train is "pick parameters that minimize a loss". Linear regression is just the version you can visualize.</p>
-  <h2>Linear Regression &amp; Loss in code</h2><pre><code>import numpy as np
+  <h2>🎯 The big idea</h2><p>The simplest model there is: a <b>straight line</b>. We use it to predict a number — like house price from house size. To find the <i>best</i> line, we need a way to score how wrong a line is. That score is called the <b>loss</b>. Lower loss = better line.</p>
+  <h2>🪜 How it works</h2><ol><li>Start with any line.</li><li>For each data point, measure the gap between the line and the real value (the <b>error</b>).</li><li>Square each gap (so big misses count a lot more) and take the average. That's the loss, called <b>MSE</b> (mean squared error).</li><li>Move the line a little to make the loss smaller. Repeat until it stops improving.</li></ol>
+  <h2>🧩 Example</h2><p>Size 50 m² → price 100k, size 100 m² → 200k. The best line is "price = 2k × size". For a 75 m² house it predicts 150k.</p>
+  
+  <h2>📌 Remember</h2><ul><li><b>Model</b> = the line. <b>Loss</b> = how wrong it is.</li><li>Training means "change the model to make the loss smaller".</li><li>Every AI model — even huge LLMs — is trained this same way, just with a fancier model and loss.</li></ul>
+  <h2>Linear Regression &amp; Loss in code</h2><pre><code># The line is: prediction = w * x + b
 w, b = 0.0, 0.0
 for step in range(1000):
-    y_hat = w * x + b
-    loss = np.mean((y - y_hat) ** 2)
-    dw = -2 * np.mean(x * (y - y_hat))   # ∂loss/∂w
-    db = -2 * np.mean(y - y_hat)         # ∂loss/∂b
-    w -= 0.01 * dw
-    b -= 0.01 * db</code></pre>
-  <div class="callout real"><div class="callout-title">🌍 Real world</div>Still the workhorse baseline for forecasting, pricing and A/B test analysis — always try the simple model first.</div>
+    prediction = w * x + b
+    loss = ((y - prediction) ** 2).mean()   # how wrong are we?
+    # nudge w and b in the direction that lowers the loss
+    w -= 0.01 * (-2 * (x * (y - prediction)).mean())
+    b -= 0.01 * (-2 * (y - prediction).mean())</code></pre>
+  <div class="callout real"><div class="callout-title">🌍 Real world</div>Still used every day for sales forecasts and pricing. Always try the simple model first!</div>
   <a class="card link" href="../../#/lab/gradient" style="margin:24px 0;display:flex;gap:16px;align-items:center"><span style="font-size:34px">⛰️</span><div><div class="callout-title">Practice in the interactive lab</div><h3 style="margin:0">Gradient Descent Playground</h3><div class="small muted">Drop a ball on a loss surface and tune learning rate &amp; momentum to reach the minimum.</div></div><span style="margin-left:auto;font-size:22px">→</span></a>
   <h2>Check your understanding</h2>
-  <details class="qa"><summary>1. Why is MSE more sensitive to outliers than MAE?</summary><div class="qa-body"><p><b>Answer:</b> Errors are squared, so large errors dominate</p><p>An error of 10 contributes 100 to MSE but only 10 to MAE.</p></div></details>
+  <details class="qa"><summary>1. What does the &quot;loss&quot; tell you?</summary><div class="qa-body"><p><b>Answer:</b> How wrong the model&#39;s predictions are</p><p>Loss is a single number measuring how far predictions are from the real answers. Training tries to make it small.</p></div></details>
   <p style="margin-top:18px"><a class="btn primary" href="../../#/learn/linear-regression">Take the interactive quiz &amp; track progress →</a></p>
   <nav class="concept-footer">
     <a class="btn ghost" href="../../learn/what-is-ml/">← What is Machine Learning?</a>
@@ -74,11 +69,11 @@ for step in range(1000):
 </main>
 <footer class="site-footer seo-footer">
   <nav class="seo-links">
-    <div><b>ML Foundations</b><a href="../../learn/what-is-ml/">What is Machine Learning?</a><a href="../../learn/linear-regression/">Linear Regression &amp; Loss</a><a href="../../learn/gradient-descent/">Gradient Descent</a><a href="../../learn/overfitting/">Overfitting &amp; Bias-Variance</a><a href="../../learn/classification-metrics/">Classification Metrics</a></div>
-    <div><b>Deep Learning</b><a href="../../learn/neural-networks/">Neurons, Layers &amp; Activations</a><a href="../../learn/backpropagation/">Backpropagation</a><a href="../../learn/training-tricks/">Training Deep Networks</a></div>
-    <div><b>Transformers &amp; LLMs</b><a href="../../learn/tokenization/">Tokenization</a><a href="../../learn/embeddings/">Embeddings &amp; Vector Similarity</a><a href="../../learn/attention/">Self-Attention</a><a href="../../learn/transformer/">The Transformer &amp; LLM Training</a><a href="../../learn/sampling/">Decoding: Temperature, Top-k, Top-p</a></div>
-    <div><b>LLM Engineering</b><a href="../../learn/prompting/">Prompt Engineering</a><a href="../../learn/rag/">Retrieval-Augmented Generation (RAG)</a><a href="../../learn/agents/">Tool Use &amp; Agents</a><a href="../../learn/fine-tuning/">Fine-tuning &amp; LoRA</a><a href="../../learn/evaluation/">Evaluating LLM Apps</a></div>
-    <div><b>AI in Production</b><a href="../../learn/serving/">Serving: Latency &amp; Throughput</a><a href="../../learn/cost/">Cost Optimization</a><a href="../../learn/guardrails/">Safety &amp; Guardrails</a><a href="../../learn/monitoring/">Observability &amp; Drift</a></div>
+    <div><b>ML Foundations</b><a href="../../learn/what-is-ml/">What is Machine Learning?</a><a href="../../learn/linear-regression/">Linear Regression &amp; Loss</a><a href="../../learn/gradient-descent/">Gradient Descent</a><a href="../../learn/overfitting/">Overfitting</a><a href="../../learn/classification-metrics/">Precision &amp; Recall</a></div>
+    <div><b>Deep Learning</b><a href="../../learn/neural-networks/">Neural Networks</a><a href="../../learn/backpropagation/">Backpropagation</a><a href="../../learn/training-tricks/">Training Tips</a></div>
+    <div><b>Transformers &amp; LLMs</b><a href="../../learn/tokenization/">Tokens</a><a href="../../learn/embeddings/">Embeddings</a><a href="../../learn/attention/">Attention</a><a href="../../learn/transformer/">How LLMs Are Made</a><a href="../../learn/sampling/">Temperature</a></div>
+    <div><b>LLM Engineering</b><a href="../../learn/prompting/">Prompt Engineering</a><a href="../../learn/rag/">RAG: Chatbots That Know Your Documents</a><a href="../../learn/agents/">Tools &amp; Agents</a><a href="../../learn/fine-tuning/">Fine-tuning: Training on Your Data</a><a href="../../learn/evaluation/">Testing Your Chatbot</a></div>
+    <div><b>AI in Production</b><a href="../../learn/serving/">Making It Fast</a><a href="../../learn/cost/">Keeping Costs Down</a><a href="../../learn/guardrails/">Safety &amp; Guardrails</a><a href="../../learn/monitoring/">Monitoring Your Chatbot</a></div>
     <div><b>Labs</b><a href="../../labs/attention/">Self-Attention Visualizer</a><a href="../../labs/cost/">LLM Cost &amp; Latency Estimator</a><a href="../../labs/gradient/">Gradient Descent Playground</a><a href="../../labs/metrics/">Precision, Recall &amp; Thresholds</a><a href="../../labs/neural/">Neural Network Playground</a><a href="../../labs/overfit/">Overfitting &amp; Regularization</a><a href="../../labs/rag/">RAG Retrieval Lab</a><a href="../../labs/sampling/">Temperature &amp; Sampling</a><a href="../../labs/tokenizer/">BPE Tokenizer Lab</a></div>
   </nav>
   <p>⚠ AI Engineer Lab — © 2026 Hassan Tariq. Source code is copyright protected.</p>

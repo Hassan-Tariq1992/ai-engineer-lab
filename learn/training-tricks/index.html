@@ -3,29 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Training Deep Networks Explained Visually — Learn AI | AI Engineer Lab</title>
-<meta name="description" content="Normalization, dropout, schedules, and mixed precision — the practical toolkit. Free interactive Deep Learning lesson with analogy, code, quiz and a…">
+<title>Training Tips Explained Visually — Learn AI | AI Engineer Lab</title>
+<meta name="description" content="Simple, practical tricks that make neural networks train faster and more reliably. Free interactive Deep Learning lesson with analogy, code, quiz and a…">
 <meta name="author" content="Hassan Tariq">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://hassan-tariq1992.github.io/ai-engineer-lab/learn/training-tricks/">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AI Engineer Lab">
-<meta property="og:title" content="Training Deep Networks Explained Visually — Learn AI | AI Engineer Lab">
-<meta property="og:description" content="Normalization, dropout, schedules, and mixed precision — the practical toolkit. Free interactive Deep Learning lesson with analogy, code, quiz and a…">
+<meta property="og:title" content="Training Tips Explained Visually — Learn AI | AI Engineer Lab">
+<meta property="og:description" content="Simple, practical tricks that make neural networks train faster and more reliably. Free interactive Deep Learning lesson with analogy, code, quiz and a…">
 <meta property="og:url" content="https://hassan-tariq1992.github.io/ai-engineer-lab/learn/training-tricks/">
 <meta property="og:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Training Deep Networks Explained Visually — Learn AI | AI Engineer Lab">
-<meta name="twitter:description" content="Normalization, dropout, schedules, and mixed precision — the practical toolkit. Free interactive Deep Learning lesson with analogy, code, quiz and a…">
+<meta name="twitter:title" content="Training Tips Explained Visually — Learn AI | AI Engineer Lab">
+<meta name="twitter:description" content="Simple, practical tricks that make neural networks train faster and more reliably. Free interactive Deep Learning lesson with analogy, code, quiz and a…">
 <meta name="twitter:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/styles.css?v=5">
+<link rel="stylesheet" href="../../css/styles.css?v=6">
 <script>try{var t=localStorage.getItem('ailab.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","LearningResource"],"headline":"Training Deep Networks","description":"Normalization, dropout, schedules, and mixed precision — the practical toolkit.","author":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"publisher":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"datePublished":"2026-11-30","dateModified":"2026-11-30","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"Beginner → Intermediate","learningResourceType":"Lesson","about":["Deep Learning","Artificial intelligence","Machine learning"],"mainEntityOfPage":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/training-tricks/","image":"https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Your model can't overfit even a single tiny batch. What does that suggest?","acceptedAnswer":{"@type":"Answer","text":"A bug in the model/training loop. Any reasonable network should memorize a handful of examples; failing to do so points to a bug."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn AI","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/"},{"@type":"ListItem","position":2,"name":"Training Deep Networks","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/training-tricks/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","LearningResource"],"headline":"Training Tips","description":"Simple, practical tricks that make neural networks train faster and more reliably.","author":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"publisher":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"datePublished":"2026-11-30","dateModified":"2026-12-01","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"Beginner → Intermediate","learningResourceType":"Lesson","about":["Deep Learning","Artificial intelligence","Machine learning"],"mainEntityOfPage":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/training-tricks/","image":"https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Your model can't even learn one tiny batch of 10 examples. What does that suggest?","acceptedAnswer":{"@type":"Answer","text":"There is a bug in the code. Any normal network can memorise 10 examples. If it can't, something in the code is wrong."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn AI","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/"},{"@type":"ListItem","position":2,"name":"Training Tips","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/training-tricks/"}]}</script>
 </head>
 <body>
 <header class="topbar">
@@ -38,50 +38,39 @@
 <main class="main" style="padding-top:28px">
 <article class="container">
   <div class="breadcrumb"><a href="../../learn/">Learn AI</a> · <a href="../../learn/#dl">Deep Learning</a></div>
-  <h1>Training Deep Networks</h1>
-  <p class="lead">Normalization, dropout, schedules, and mixed precision — the practical toolkit.</p>
-  <div><span class="tag pro">✓ Stable training</span><span class="tag pro">✓ Faster with bf16</span><span class="tag con">✗ Many hyperparameters</span></div>
-  <div class="callout analogy"><div class="callout-title">💡 Analogy</div>Like training for a marathon: warm up gradually, rest when needed, don&#39;t overtrain on one route.</div>
+  <h1>Training Tips</h1>
+  <p class="lead">Simple, practical tricks that make neural networks train faster and more reliably.</p>
+  <div><span class="tag pro">✓ More stable training</span><span class="tag con">✗ Many settings to tune</span></div>
+  <div class="callout analogy"><div class="callout-title">💡 Analogy</div>Training for a marathon: warm up first, rest when needed, vary your routes, and keep a training log.</div>
   
-      <ul>
-        <li><b>Normalization</b> (BatchNorm, LayerNorm, RMSNorm) keeps activations in a stable range. Transformers use LayerNorm/RMSNorm.</li>
-        <li><b>Dropout</b> randomly zeroes activations during training → the network can't rely on any single neuron.</li>
-        <li><b>Weight decay</b> (L2) keeps weights small.</li>
-        <li><b>LR warmup + cosine decay</b> — start small, ramp up, then decay.</li>
-        <li><b>Mixed precision</b> (bf16/fp16) — ~2× speed and half the memory.</li>
-        <li><b>Gradient accumulation</b> — simulate big batches on small GPUs.</li>
-        <li><b>Checkpointing</b> — save often; resume after failures.</li>
-      </ul>
-      <h3>Debugging checklist</h3>
-      <ol>
-        <li>Can you overfit a single batch? If not, there's a bug.</li>
-        <li>Is the loss at init sensible? (e.g. ln(num_classes) for cross-entropy)</li>
-        <li>Plot train <i>and</i> validation curves.</li>
-      </ol>
-  <h2>Training Deep Networks in code</h2><pre><code>scaler = torch.cuda.amp.GradScaler()
-with torch.autocast(&quot;cuda&quot;, dtype=torch.bfloat16):
-    loss = loss_fn(model(x), y)
-scaler.scale(loss).backward()
-torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-scaler.step(opt); scaler.update(); sched.step()</code></pre>
-  <div class="callout real"><div class="callout-title">🌍 Real world</div>Andrej Karpathy&#39;s famous advice: &quot;overfit a single batch first&quot; catches most training-loop bugs within minutes.</div>
+  <h2>🎯 The big idea</h2><p>Training a network is part science, part craft. A few standard tricks solve most problems.</p>
+  <h2>🪜 How it works</h2><ol><li><b>Start small</b> — first make sure the model can learn a tiny batch perfectly. If it can't, there's a bug.</li><li><b>Warm up</b> the learning rate (start small, then increase), then slowly lower it towards the end.</li><li><b>Dropout</b> — randomly switch off some neurons while training so the network can't rely on just a few. Reduces memorising.</li><li><b>Normalisation</b> — keep the numbers inside the network in a sensible range so training stays stable.</li><li><b>Save checkpoints</b> often, so you can go back to the best version.</li></ol>
+  <h2>🧩 Example</h2><p>Always plot two curves: <b>training error</b> and <b>validation error</b> (error on held-back data). If training keeps improving but validation gets worse → you're overfitting → stop or add regularisation.</p>
+  
+  <h2>📌 Remember</h2><ul><li>Can't learn a tiny batch? It's a bug, not a data problem.</li><li>Watch the training AND validation curves.</li><li>Dropout and more data fight memorising.</li></ul>
+  <h2>Training Tips in code</h2><pre><code># A typical, safe training step
+loss = loss_fn(model(x), y)
+loss.backward()
+torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)  # stop explosions
+optimizer.step(); scheduler.step()                       # update + adjust learning rate</code></pre>
+  <div class="callout real"><div class="callout-title">🌍 Real world</div>A famous tip from AI researcher Andrej Karpathy: &quot;overfit a single batch first&quot; — it catches most bugs in minutes.</div>
   <a class="card link" href="../../#/lab/neural" style="margin:24px 0;display:flex;gap:16px;align-items:center"><span style="font-size:34px">🧠</span><div><div class="callout-title">Practice in the interactive lab</div><h3 style="margin:0">Neural Network Playground</h3><div class="small muted">Build a small network, pick a dataset and watch it learn a decision boundary live.</div></div><span style="margin-left:auto;font-size:22px">→</span></a>
   <h2>Check your understanding</h2>
-  <details class="qa"><summary>1. Your model can&#39;t overfit even a single tiny batch. What does that suggest?</summary><div class="qa-body"><p><b>Answer:</b> A bug in the model/training loop</p><p>Any reasonable network should memorize a handful of examples; failing to do so points to a bug.</p></div></details>
+  <details class="qa"><summary>1. Your model can&#39;t even learn one tiny batch of 10 examples. What does that suggest?</summary><div class="qa-body"><p><b>Answer:</b> There is a bug in the code</p><p>Any normal network can memorise 10 examples. If it can&#39;t, something in the code is wrong.</p></div></details>
   <p style="margin-top:18px"><a class="btn primary" href="../../#/learn/training-tricks">Take the interactive quiz &amp; track progress →</a></p>
   <nav class="concept-footer">
     <a class="btn ghost" href="../../learn/backpropagation/">← Backpropagation</a>
-    <a class="btn ghost" href="../../learn/tokenization/">Tokenization →</a>
+    <a class="btn ghost" href="../../learn/tokenization/">Tokens →</a>
   </nav>
 </article>
 </main>
 <footer class="site-footer seo-footer">
   <nav class="seo-links">
-    <div><b>ML Foundations</b><a href="../../learn/what-is-ml/">What is Machine Learning?</a><a href="../../learn/linear-regression/">Linear Regression &amp; Loss</a><a href="../../learn/gradient-descent/">Gradient Descent</a><a href="../../learn/overfitting/">Overfitting &amp; Bias-Variance</a><a href="../../learn/classification-metrics/">Classification Metrics</a></div>
-    <div><b>Deep Learning</b><a href="../../learn/neural-networks/">Neurons, Layers &amp; Activations</a><a href="../../learn/backpropagation/">Backpropagation</a><a href="../../learn/training-tricks/">Training Deep Networks</a></div>
-    <div><b>Transformers &amp; LLMs</b><a href="../../learn/tokenization/">Tokenization</a><a href="../../learn/embeddings/">Embeddings &amp; Vector Similarity</a><a href="../../learn/attention/">Self-Attention</a><a href="../../learn/transformer/">The Transformer &amp; LLM Training</a><a href="../../learn/sampling/">Decoding: Temperature, Top-k, Top-p</a></div>
-    <div><b>LLM Engineering</b><a href="../../learn/prompting/">Prompt Engineering</a><a href="../../learn/rag/">Retrieval-Augmented Generation (RAG)</a><a href="../../learn/agents/">Tool Use &amp; Agents</a><a href="../../learn/fine-tuning/">Fine-tuning &amp; LoRA</a><a href="../../learn/evaluation/">Evaluating LLM Apps</a></div>
-    <div><b>AI in Production</b><a href="../../learn/serving/">Serving: Latency &amp; Throughput</a><a href="../../learn/cost/">Cost Optimization</a><a href="../../learn/guardrails/">Safety &amp; Guardrails</a><a href="../../learn/monitoring/">Observability &amp; Drift</a></div>
+    <div><b>ML Foundations</b><a href="../../learn/what-is-ml/">What is Machine Learning?</a><a href="../../learn/linear-regression/">Linear Regression &amp; Loss</a><a href="../../learn/gradient-descent/">Gradient Descent</a><a href="../../learn/overfitting/">Overfitting</a><a href="../../learn/classification-metrics/">Precision &amp; Recall</a></div>
+    <div><b>Deep Learning</b><a href="../../learn/neural-networks/">Neural Networks</a><a href="../../learn/backpropagation/">Backpropagation</a><a href="../../learn/training-tricks/">Training Tips</a></div>
+    <div><b>Transformers &amp; LLMs</b><a href="../../learn/tokenization/">Tokens</a><a href="../../learn/embeddings/">Embeddings</a><a href="../../learn/attention/">Attention</a><a href="../../learn/transformer/">How LLMs Are Made</a><a href="../../learn/sampling/">Temperature</a></div>
+    <div><b>LLM Engineering</b><a href="../../learn/prompting/">Prompt Engineering</a><a href="../../learn/rag/">RAG: Chatbots That Know Your Documents</a><a href="../../learn/agents/">Tools &amp; Agents</a><a href="../../learn/fine-tuning/">Fine-tuning: Training on Your Data</a><a href="../../learn/evaluation/">Testing Your Chatbot</a></div>
+    <div><b>AI in Production</b><a href="../../learn/serving/">Making It Fast</a><a href="../../learn/cost/">Keeping Costs Down</a><a href="../../learn/guardrails/">Safety &amp; Guardrails</a><a href="../../learn/monitoring/">Monitoring Your Chatbot</a></div>
     <div><b>Labs</b><a href="../../labs/attention/">Self-Attention Visualizer</a><a href="../../labs/cost/">LLM Cost &amp; Latency Estimator</a><a href="../../labs/gradient/">Gradient Descent Playground</a><a href="../../labs/metrics/">Precision, Recall &amp; Thresholds</a><a href="../../labs/neural/">Neural Network Playground</a><a href="../../labs/overfit/">Overfitting &amp; Regularization</a><a href="../../labs/rag/">RAG Retrieval Lab</a><a href="../../labs/sampling/">Temperature &amp; Sampling</a><a href="../../labs/tokenizer/">BPE Tokenizer Lab</a></div>
   </nav>
   <p>⚠ AI Engineer Lab — © 2026 Hassan Tariq. Source code is copyright protected.</p>

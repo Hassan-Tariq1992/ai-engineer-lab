@@ -3,29 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fine-tuning &amp; LoRA Explained Visually — Learn AI | AI Engineer Lab</title>
-<meta name="description" content="Adapt a pretrained model to your style or task by training it further on your examples. Free interactive LLM Engineering lesson with analogy, code, quiz.">
+<title>Fine-tuning: Training on Your Data Explained Visually — Learn AI | AI Engineer Lab</title>
+<meta name="description" content="Fine-tuning gives a ready-made LLM extra training on your own examples, so it learns your style or task. Free interactive LLM Engineering lesson with…">
 <meta name="author" content="Hassan Tariq">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://hassan-tariq1992.github.io/ai-engineer-lab/learn/fine-tuning/">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AI Engineer Lab">
-<meta property="og:title" content="Fine-tuning &amp; LoRA Explained Visually — Learn AI | AI Engineer Lab">
-<meta property="og:description" content="Adapt a pretrained model to your style or task by training it further on your examples. Free interactive LLM Engineering lesson with analogy, code, quiz.">
+<meta property="og:title" content="Fine-tuning: Training on Your Data Explained Visually — Learn AI | AI Engineer Lab">
+<meta property="og:description" content="Fine-tuning gives a ready-made LLM extra training on your own examples, so it learns your style or task. Free interactive LLM Engineering lesson with…">
 <meta property="og:url" content="https://hassan-tariq1992.github.io/ai-engineer-lab/learn/fine-tuning/">
 <meta property="og:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Fine-tuning &amp; LoRA Explained Visually — Learn AI | AI Engineer Lab">
-<meta name="twitter:description" content="Adapt a pretrained model to your style or task by training it further on your examples. Free interactive LLM Engineering lesson with analogy, code, quiz.">
+<meta name="twitter:title" content="Fine-tuning: Training on Your Data Explained Visually — Learn AI | AI Engineer Lab">
+<meta name="twitter:description" content="Fine-tuning gives a ready-made LLM extra training on your own examples, so it learns your style or task. Free interactive LLM Engineering lesson with…">
 <meta name="twitter:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/styles.css?v=5">
+<link rel="stylesheet" href="../../css/styles.css?v=6">
 <script>try{var t=localStorage.getItem('ailab.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","LearningResource"],"headline":"Fine-tuning & LoRA","description":"Adapt a pretrained model to your style or task by training it further on your examples.","author":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"publisher":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"datePublished":"2026-11-30","dateModified":"2026-11-30","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"Intermediate → Advanced","learningResourceType":"Lesson","about":["LLM Engineering","Artificial intelligence","Machine learning"],"mainEntityOfPage":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/fine-tuning/","image":"https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Your company's product docs change weekly and the bot must know them. Best approach?","acceptedAnswer":{"@type":"Answer","text":"RAG. RAG lets you update knowledge by updating the index — no retraining."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn AI","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/"},{"@type":"ListItem","position":2,"name":"Fine-tuning & LoRA","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/fine-tuning/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","LearningResource"],"headline":"Fine-tuning: Training on Your Data","description":"Fine-tuning gives a ready-made LLM extra training on your own examples, so it learns your style or task.","author":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"publisher":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"datePublished":"2026-11-30","dateModified":"2026-12-01","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"Intermediate → Advanced","learningResourceType":"Lesson","about":["LLM Engineering","Artificial intelligence","Machine learning"],"mainEntityOfPage":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/fine-tuning/","image":"https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Your product information changes every week and the chatbot must know it. Best approach?","acceptedAnswer":{"@type":"Answer","text":"RAG. RAG reads the latest documents at question time — no retraining needed."}},{"@type":"Question","name":"You want every answer to follow your company's exact tone and format. Best approach?","acceptedAnswer":{"@type":"Answer","text":"Fine-tuning (or a strong prompt). Fine-tuning is good at teaching style and format. A detailed prompt with examples is the quick first try."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn AI","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/"},{"@type":"ListItem","position":2,"name":"Fine-tuning: Training on Your Data","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/fine-tuning/"}]}</script>
 </head>
 <body>
 <header class="topbar">
@@ -38,44 +38,49 @@
 <main class="main" style="padding-top:28px">
 <article class="container">
   <div class="breadcrumb"><a href="../../learn/">Learn AI</a> · <a href="../../learn/#eng">LLM Engineering</a></div>
-  <h1>Fine-tuning &amp; LoRA</h1>
-  <p class="lead">Adapt a pretrained model to your style or task by training it further on your examples.</p>
-  <div><span class="tag pro">✓ Consistent format/style</span><span class="tag pro">✓ Shorter prompts</span><span class="tag con">✗ Needs data &amp; evals</span><span class="tag con">✗ Not good for adding facts</span></div>
-  <div class="callout analogy"><div class="callout-title">💡 Analogy</div>Hiring an experienced chef and teaching them your restaurant&#39;s menu — far cheaper than training a chef from scratch.</div>
+  <h1>Fine-tuning: Training on Your Data</h1>
+  <p class="lead">Fine-tuning gives a ready-made LLM extra training on your own examples, so it learns your style or task.</p>
+  <div><span class="tag pro">✓ Consistent tone &amp; format</span><span class="tag pro">✓ Shorter prompts</span><span class="tag con">✗ Needs good examples</span><span class="tag con">✗ Not good for changing facts</span></div>
+  <div class="callout analogy"><div class="callout-title">💡 Analogy</div>Hiring an experienced chef and teaching them your restaurant&#39;s menu. Much cheaper than training a chef from zero.</div>
   
-      <h3>Prompting vs RAG vs fine-tuning</h3>
-      <table class="data">
-        <tr><th>Need</th><th>Best tool</th></tr>
-        <tr><td>New or changing knowledge</td><td>RAG</td></tr>
-        <tr><td>Behaviour, format, tone, a narrow task</td><td>Fine-tuning</td></tr>
-        <tr><td>Quick iteration, general tasks</td><td>Prompting</td></tr>
-      </table>
-      <h3>Parameter-efficient fine-tuning</h3>
-      <p><b>LoRA</b> freezes the base weights and learns small low-rank matrices: <code>W' = W + B·A</code> where A, B have rank r (e.g. 8–64). Trains &lt;1% of parameters. <b>QLoRA</b> does this on a 4-bit quantized base model, fitting big models on one GPU.</p>
-      <h3>Data is everything</h3>
-      <ul><li>Hundreds to thousands of high-quality, diverse examples beat huge noisy sets.</li><li>Hold out an eval set; watch for <b>catastrophic forgetting</b> of general skills.</li></ul>
-  <h2>Fine-tuning &amp; LoRA in code</h2><pre><code>from peft import LoraConfig, get_peft_model
-cfg = LoraConfig(r=16, lora_alpha=32, target_modules=[&quot;q_proj&quot;, &quot;v_proj&quot;], lora_dropout=0.05)
-model = get_peft_model(base_model, cfg)
-model.print_trainable_parameters()   # ~0.1% trainable</code></pre>
-  <div class="callout real"><div class="callout-title">🌍 Real world</div>Teams often fine-tune a small model to match a big model&#39;s quality on one narrow task, cutting cost and latency by 10×.</div>
+  <h2>🎯 The big idea</h2><p><b>Fine-tuning</b> means training an existing model a little more on <b>your own examples</b> — usually pairs of "input → ideal answer". It changes how the model <i>behaves</i>: tone, format, or skill at one specific task.</p>
+  <h2>🪜 How it works</h2><ol><li>Collect good examples — e.g. 500–5,000 real questions with the perfect answer your team would give.</li><li>Clean them: remove mistakes, private data and duplicates.</li><li>Keep 10–20% aside for testing.</li><li>Run the fine-tuning job (most platforms offer this with a few clicks or one API call).</li><li>Test the new model on the held-back examples and compare it with the original.</li></ol>
+  <h2>🧩 Example</h2><h3>RAG or fine-tuning? (very common question!)</h3>
+       <table class="data">
+         <tr><th>You want the bot to…</th><th>Use</th></tr>
+         <tr><td>Know facts from your documents (policies, products, FAQs)</td><td><b>RAG</b></td></tr>
+         <tr><td>Use information that changes often</td><td><b>RAG</b></td></tr>
+         <tr><td>Always answer in your brand's tone or a fixed format</td><td><b>Fine-tuning</b></td></tr>
+         <tr><td>Be great at one narrow task (e.g. classify tickets)</td><td><b>Fine-tuning</b></td></tr>
+         <tr><td>Just work better, quickly</td><td>Try a <b>better prompt</b> first</td></tr>
+       </table>
+       <p><b>LoRA</b> is a popular, cheap way to fine-tune: instead of changing the whole model, it trains a small "add-on" (under 1% of the size).</p>
+  
+  <h2>📌 Remember</h2><ul><li>Fine-tuning teaches <b>behaviour</b>; RAG gives <b>knowledge</b>.</li><li>Quality of examples matters more than quantity.</li><li>Many company bots use both: a fine-tuned model + RAG.</li></ul>
+  <h2>Fine-tuning: Training on Your Data in code</h2><pre><code># Training data: one example per line (JSONL)
+{&quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Where is my refund?&quot;},
+              {&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;Refunds take 5 business days. You&#39;ll get an email when it&#39;s done.&quot;}]}
+{&quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Can I change my plan?&quot;},
+              {&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;Yes! Go to Settings → Billing → Change plan.&quot;}]}</code></pre>
+  <div class="callout real"><div class="callout-title">🌍 Real world</div>Teams often fine-tune a small, cheap model to match a big model on one specific task — saving a lot of money.</div>
   
   <h2>Check your understanding</h2>
-  <details class="qa"><summary>1. Your company&#39;s product docs change weekly and the bot must know them. Best approach?</summary><div class="qa-body"><p><b>Answer:</b> RAG</p><p>RAG lets you update knowledge by updating the index — no retraining.</p></div></details>
+  <details class="qa"><summary>1. Your product information changes every week and the chatbot must know it. Best approach?</summary><div class="qa-body"><p><b>Answer:</b> RAG</p><p>RAG reads the latest documents at question time — no retraining needed.</p></div></details>
+  <details class="qa"><summary>2. You want every answer to follow your company&#39;s exact tone and format. Best approach?</summary><div class="qa-body"><p><b>Answer:</b> Fine-tuning (or a strong prompt)</p><p>Fine-tuning is good at teaching style and format. A detailed prompt with examples is the quick first try.</p></div></details>
   <p style="margin-top:18px"><a class="btn primary" href="../../#/learn/fine-tuning">Take the interactive quiz &amp; track progress →</a></p>
   <nav class="concept-footer">
-    <a class="btn ghost" href="../../learn/agents/">← Tool Use &amp; Agents</a>
-    <a class="btn ghost" href="../../learn/evaluation/">Evaluating LLM Apps →</a>
+    <a class="btn ghost" href="../../learn/agents/">← Tools &amp; Agents</a>
+    <a class="btn ghost" href="../../learn/evaluation/">Testing Your Chatbot →</a>
   </nav>
 </article>
 </main>
 <footer class="site-footer seo-footer">
   <nav class="seo-links">
-    <div><b>ML Foundations</b><a href="../../learn/what-is-ml/">What is Machine Learning?</a><a href="../../learn/linear-regression/">Linear Regression &amp; Loss</a><a href="../../learn/gradient-descent/">Gradient Descent</a><a href="../../learn/overfitting/">Overfitting &amp; Bias-Variance</a><a href="../../learn/classification-metrics/">Classification Metrics</a></div>
-    <div><b>Deep Learning</b><a href="../../learn/neural-networks/">Neurons, Layers &amp; Activations</a><a href="../../learn/backpropagation/">Backpropagation</a><a href="../../learn/training-tricks/">Training Deep Networks</a></div>
-    <div><b>Transformers &amp; LLMs</b><a href="../../learn/tokenization/">Tokenization</a><a href="../../learn/embeddings/">Embeddings &amp; Vector Similarity</a><a href="../../learn/attention/">Self-Attention</a><a href="../../learn/transformer/">The Transformer &amp; LLM Training</a><a href="../../learn/sampling/">Decoding: Temperature, Top-k, Top-p</a></div>
-    <div><b>LLM Engineering</b><a href="../../learn/prompting/">Prompt Engineering</a><a href="../../learn/rag/">Retrieval-Augmented Generation (RAG)</a><a href="../../learn/agents/">Tool Use &amp; Agents</a><a href="../../learn/fine-tuning/">Fine-tuning &amp; LoRA</a><a href="../../learn/evaluation/">Evaluating LLM Apps</a></div>
-    <div><b>AI in Production</b><a href="../../learn/serving/">Serving: Latency &amp; Throughput</a><a href="../../learn/cost/">Cost Optimization</a><a href="../../learn/guardrails/">Safety &amp; Guardrails</a><a href="../../learn/monitoring/">Observability &amp; Drift</a></div>
+    <div><b>ML Foundations</b><a href="../../learn/what-is-ml/">What is Machine Learning?</a><a href="../../learn/linear-regression/">Linear Regression &amp; Loss</a><a href="../../learn/gradient-descent/">Gradient Descent</a><a href="../../learn/overfitting/">Overfitting</a><a href="../../learn/classification-metrics/">Precision &amp; Recall</a></div>
+    <div><b>Deep Learning</b><a href="../../learn/neural-networks/">Neural Networks</a><a href="../../learn/backpropagation/">Backpropagation</a><a href="../../learn/training-tricks/">Training Tips</a></div>
+    <div><b>Transformers &amp; LLMs</b><a href="../../learn/tokenization/">Tokens</a><a href="../../learn/embeddings/">Embeddings</a><a href="../../learn/attention/">Attention</a><a href="../../learn/transformer/">How LLMs Are Made</a><a href="../../learn/sampling/">Temperature</a></div>
+    <div><b>LLM Engineering</b><a href="../../learn/prompting/">Prompt Engineering</a><a href="../../learn/rag/">RAG: Chatbots That Know Your Documents</a><a href="../../learn/agents/">Tools &amp; Agents</a><a href="../../learn/fine-tuning/">Fine-tuning: Training on Your Data</a><a href="../../learn/evaluation/">Testing Your Chatbot</a></div>
+    <div><b>AI in Production</b><a href="../../learn/serving/">Making It Fast</a><a href="../../learn/cost/">Keeping Costs Down</a><a href="../../learn/guardrails/">Safety &amp; Guardrails</a><a href="../../learn/monitoring/">Monitoring Your Chatbot</a></div>
     <div><b>Labs</b><a href="../../labs/attention/">Self-Attention Visualizer</a><a href="../../labs/cost/">LLM Cost &amp; Latency Estimator</a><a href="../../labs/gradient/">Gradient Descent Playground</a><a href="../../labs/metrics/">Precision, Recall &amp; Thresholds</a><a href="../../labs/neural/">Neural Network Playground</a><a href="../../labs/overfit/">Overfitting &amp; Regularization</a><a href="../../labs/rag/">RAG Retrieval Lab</a><a href="../../labs/sampling/">Temperature &amp; Sampling</a><a href="../../labs/tokenizer/">BPE Tokenizer Lab</a></div>
   </nav>
   <p>⚠ AI Engineer Lab — © 2026 Hassan Tariq. Source code is copyright protected.</p>

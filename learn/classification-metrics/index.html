@@ -3,29 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Classification Metrics Explained Visually — Learn AI | AI Engineer Lab</title>
-<meta name="description" content="Accuracy lies on imbalanced data. Use precision, recall, F1 and ROC-AUC and pick a threshold deliberately. Free interactive ML Foundations lesson with…">
+<title>Precision &amp; Recall Explained Visually — Learn AI | AI Engineer Lab</title>
+<meta name="description" content="Accuracy alone can fool you. Precision and recall tell you what kind of mistakes your model makes. Free interactive ML Foundations lesson with analogy,…">
 <meta name="author" content="Hassan Tariq">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://hassan-tariq1992.github.io/ai-engineer-lab/learn/classification-metrics/">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AI Engineer Lab">
-<meta property="og:title" content="Classification Metrics Explained Visually — Learn AI | AI Engineer Lab">
-<meta property="og:description" content="Accuracy lies on imbalanced data. Use precision, recall, F1 and ROC-AUC and pick a threshold deliberately. Free interactive ML Foundations lesson with…">
+<meta property="og:title" content="Precision &amp; Recall Explained Visually — Learn AI | AI Engineer Lab">
+<meta property="og:description" content="Accuracy alone can fool you. Precision and recall tell you what kind of mistakes your model makes. Free interactive ML Foundations lesson with analogy,…">
 <meta property="og:url" content="https://hassan-tariq1992.github.io/ai-engineer-lab/learn/classification-metrics/">
 <meta property="og:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Classification Metrics Explained Visually — Learn AI | AI Engineer Lab">
-<meta name="twitter:description" content="Accuracy lies on imbalanced data. Use precision, recall, F1 and ROC-AUC and pick a threshold deliberately. Free interactive ML Foundations lesson with…">
+<meta name="twitter:title" content="Precision &amp; Recall Explained Visually — Learn AI | AI Engineer Lab">
+<meta name="twitter:description" content="Accuracy alone can fool you. Precision and recall tell you what kind of mistakes your model makes. Free interactive ML Foundations lesson with analogy,…">
 <meta name="twitter:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/styles.css?v=5">
+<link rel="stylesheet" href="../../css/styles.css?v=6">
 <script>try{var t=localStorage.getItem('ailab.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","LearningResource"],"headline":"Classification Metrics","description":"Accuracy lies on imbalanced data. Use precision, recall, F1 and ROC-AUC and pick a threshold deliberately.","author":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"publisher":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"datePublished":"2026-11-30","dateModified":"2026-11-30","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"Beginner","learningResourceType":"Lesson","about":["ML Foundations","Artificial intelligence","Machine learning"],"mainEntityOfPage":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/classification-metrics/","image":"https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"You lower the classification threshold. What usually happens?","acceptedAnswer":{"@type":"Answer","text":"Recall ↑, precision ↓. More items get flagged positive, so you catch more real positives (recall ↑) but also more false alarms (precision ↓)."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn AI","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/"},{"@type":"ListItem","position":2,"name":"Classification Metrics","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/classification-metrics/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","LearningResource"],"headline":"Precision & Recall","description":"Accuracy alone can fool you. Precision and recall tell you what kind of mistakes your model makes.","author":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"publisher":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"datePublished":"2026-11-30","dateModified":"2026-12-01","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"Beginner","learningResourceType":"Lesson","about":["ML Foundations","Artificial intelligence","Machine learning"],"mainEntityOfPage":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/classification-metrics/","image":"https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"You lower the threshold. What usually happens?","acceptedAnswer":{"@type":"Answer","text":"Recall up, precision down. More things get flagged, so you catch more real cases (recall up) but also get more false alarms (precision down)."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn AI","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/"},{"@type":"ListItem","position":2,"name":"Precision & Recall","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/classification-metrics/"}]}</script>
 </head>
 <body>
 <header class="topbar">
@@ -38,46 +38,45 @@
 <main class="main" style="padding-top:28px">
 <article class="container">
   <div class="breadcrumb"><a href="../../learn/">Learn AI</a> · <a href="../../learn/#ml">ML Foundations</a></div>
-  <h1>Classification Metrics</h1>
-  <p class="lead">Accuracy lies on imbalanced data. Use precision, recall, F1 and ROC-AUC and pick a threshold deliberately.</p>
-  <div><span class="tag pro">✓ Threshold = business decision</span><span class="tag con">✗ Accuracy misleads on imbalance</span></div>
-  <div class="callout analogy"><div class="callout-title">💡 Analogy</div>A fire alarm: recall = &quot;does it catch every fire?&quot;, precision = &quot;when it rings, is there actually a fire?&quot;.</div>
+  <h1>Precision &amp; Recall</h1>
+  <p class="lead">Accuracy alone can fool you. Precision and recall tell you what kind of mistakes your model makes.</p>
+  <div><span class="tag pro">✓ Shows the real mistakes</span><span class="tag con">✗ Accuracy misleads on rare cases</span></div>
+  <div class="callout analogy"><div class="callout-title">💡 Analogy</div>A fire alarm. Recall = &quot;does it catch every real fire?&quot;. Precision = &quot;when it rings, is there really a fire?&quot;.</div>
   
-      <p>A confusion matrix counts <b>TP, FP, TN, FN</b>. From it:</p>
-      <ul>
-        <li><b>Precision</b> = TP / (TP + FP) — of what we flagged, how much was right?</li>
-        <li><b>Recall</b> = TP / (TP + FN) — of all real positives, how many did we catch?</li>
-        <li><b>F1</b> = harmonic mean of precision and recall.</li>
-        <li><b>ROC-AUC</b> — threshold-free measure of how well scores separate classes.</li>
-      </ul>
-      <p>Most classifiers output a <i>score</i>. The <b>threshold</b> converts it into a decision, and moving it trades precision for recall.</p>
-      <ul>
-        <li>Cancer screening → favour <b>recall</b> (missing a case is terrible).</li>
-        <li>Spam filter → favour <b>precision</b> (losing a real email is terrible).</li>
-      </ul>
-  <h2>Classification Metrics in code</h2><pre><code>from sklearn.metrics import precision_recall_fscore_support, roc_auc_score
-scores = model.predict_proba(X_test)[:, 1]
-y_pred = scores &gt;= 0.35          # threshold chosen for high recall
-p, r, f1, _ = precision_recall_fscore_support(y_test, y_pred, average=&quot;binary&quot;)
-print(p, r, f1, roc_auc_score(y_test, scores))</code></pre>
-  <div class="callout real"><div class="callout-title">🌍 Real world</div>In fraud detection only ~0.1% of transactions are fraud. A model predicting &quot;never fraud&quot; is 99.9% accurate and completely useless.</div>
+  <h2>🎯 The big idea</h2><p>When a model says yes/no (spam? fraud? sick?), it can make two kinds of mistakes:</p>
+       <ul>
+         <li><b>False alarm</b> (false positive) — said "yes" but it was "no".</li>
+         <li><b>Missed it</b> (false negative) — said "no" but it was "yes".</li>
+       </ul>
+       <p><b>Precision</b> = of everything we flagged, how much was right? <b>Recall</b> = of all the real cases, how many did we catch?</p>
+  <h2>🪜 How it works</h2><ol><li>The model gives each item a score from 0 to 1 ("how sure am I it's a yes?").</li><li>You choose a <b>threshold</b> — e.g. "flag anything above 0.5".</li><li><b>Lower</b> threshold → catch more cases (recall ↑) but more false alarms (precision ↓).</li><li><b>Higher</b> threshold → fewer false alarms (precision ↑) but miss more cases (recall ↓).</li></ol>
+  <h2>🧩 Example</h2><p>Only 1 in 1,000 transactions is fraud. A lazy model that always says "not fraud" is <b>99.9% accurate</b> — and completely useless! Recall shows the truth: it catches 0% of fraud.</p>
+       <ul><li>Medical screening → care about <b>recall</b> (don't miss sick people).</li><li>Spam filter → care about <b>precision</b> (don't bin real emails).</li></ul>
+  
+  <h2>📌 Remember</h2><ul><li>Accuracy can lie when one answer is rare.</li><li>Precision = "were my yeses right?" · Recall = "did I find them all?"</li><li>The threshold is a business decision — choose it on purpose.</li></ul>
+  <h2>Precision &amp; Recall in code</h2><pre><code>from sklearn.metrics import precision_score, recall_score
+scores = model.predict_proba(X_test)[:, 1]   # how sure, 0..1
+flagged = scores &gt;= 0.35                     # our chosen threshold
+print(&quot;precision:&quot;, precision_score(y_test, flagged))
+print(&quot;recall:   &quot;, recall_score(y_test, flagged))</code></pre>
+  <div class="callout real"><div class="callout-title">🌍 Real world</div>Fraud teams usually pick a low threshold (high recall) and let humans review the flagged cases.</div>
   <a class="card link" href="../../#/lab/metrics" style="margin:24px 0;display:flex;gap:16px;align-items:center"><span style="font-size:34px">🎚️</span><div><div class="callout-title">Practice in the interactive lab</div><h3 style="margin:0">Precision, Recall &amp; Thresholds</h3><div class="small muted">Slide the decision threshold and watch the confusion matrix, precision/recall and ROC curve change.</div></div><span style="margin-left:auto;font-size:22px">→</span></a>
   <h2>Check your understanding</h2>
-  <details class="qa"><summary>1. You lower the classification threshold. What usually happens?</summary><div class="qa-body"><p><b>Answer:</b> Recall ↑, precision ↓</p><p>More items get flagged positive, so you catch more real positives (recall ↑) but also more false alarms (precision ↓).</p></div></details>
+  <details class="qa"><summary>1. You lower the threshold. What usually happens?</summary><div class="qa-body"><p><b>Answer:</b> Recall up, precision down</p><p>More things get flagged, so you catch more real cases (recall up) but also get more false alarms (precision down).</p></div></details>
   <p style="margin-top:18px"><a class="btn primary" href="../../#/learn/classification-metrics">Take the interactive quiz &amp; track progress →</a></p>
   <nav class="concept-footer">
-    <a class="btn ghost" href="../../learn/overfitting/">← Overfitting &amp; Bias-Variance</a>
-    <a class="btn ghost" href="../../learn/neural-networks/">Neurons, Layers &amp; Activations →</a>
+    <a class="btn ghost" href="../../learn/overfitting/">← Overfitting</a>
+    <a class="btn ghost" href="../../learn/neural-networks/">Neural Networks →</a>
   </nav>
 </article>
 </main>
 <footer class="site-footer seo-footer">
   <nav class="seo-links">
-    <div><b>ML Foundations</b><a href="../../learn/what-is-ml/">What is Machine Learning?</a><a href="../../learn/linear-regression/">Linear Regression &amp; Loss</a><a href="../../learn/gradient-descent/">Gradient Descent</a><a href="../../learn/overfitting/">Overfitting &amp; Bias-Variance</a><a href="../../learn/classification-metrics/">Classification Metrics</a></div>
-    <div><b>Deep Learning</b><a href="../../learn/neural-networks/">Neurons, Layers &amp; Activations</a><a href="../../learn/backpropagation/">Backpropagation</a><a href="../../learn/training-tricks/">Training Deep Networks</a></div>
-    <div><b>Transformers &amp; LLMs</b><a href="../../learn/tokenization/">Tokenization</a><a href="../../learn/embeddings/">Embeddings &amp; Vector Similarity</a><a href="../../learn/attention/">Self-Attention</a><a href="../../learn/transformer/">The Transformer &amp; LLM Training</a><a href="../../learn/sampling/">Decoding: Temperature, Top-k, Top-p</a></div>
-    <div><b>LLM Engineering</b><a href="../../learn/prompting/">Prompt Engineering</a><a href="../../learn/rag/">Retrieval-Augmented Generation (RAG)</a><a href="../../learn/agents/">Tool Use &amp; Agents</a><a href="../../learn/fine-tuning/">Fine-tuning &amp; LoRA</a><a href="../../learn/evaluation/">Evaluating LLM Apps</a></div>
-    <div><b>AI in Production</b><a href="../../learn/serving/">Serving: Latency &amp; Throughput</a><a href="../../learn/cost/">Cost Optimization</a><a href="../../learn/guardrails/">Safety &amp; Guardrails</a><a href="../../learn/monitoring/">Observability &amp; Drift</a></div>
+    <div><b>ML Foundations</b><a href="../../learn/what-is-ml/">What is Machine Learning?</a><a href="../../learn/linear-regression/">Linear Regression &amp; Loss</a><a href="../../learn/gradient-descent/">Gradient Descent</a><a href="../../learn/overfitting/">Overfitting</a><a href="../../learn/classification-metrics/">Precision &amp; Recall</a></div>
+    <div><b>Deep Learning</b><a href="../../learn/neural-networks/">Neural Networks</a><a href="../../learn/backpropagation/">Backpropagation</a><a href="../../learn/training-tricks/">Training Tips</a></div>
+    <div><b>Transformers &amp; LLMs</b><a href="../../learn/tokenization/">Tokens</a><a href="../../learn/embeddings/">Embeddings</a><a href="../../learn/attention/">Attention</a><a href="../../learn/transformer/">How LLMs Are Made</a><a href="../../learn/sampling/">Temperature</a></div>
+    <div><b>LLM Engineering</b><a href="../../learn/prompting/">Prompt Engineering</a><a href="../../learn/rag/">RAG: Chatbots That Know Your Documents</a><a href="../../learn/agents/">Tools &amp; Agents</a><a href="../../learn/fine-tuning/">Fine-tuning: Training on Your Data</a><a href="../../learn/evaluation/">Testing Your Chatbot</a></div>
+    <div><b>AI in Production</b><a href="../../learn/serving/">Making It Fast</a><a href="../../learn/cost/">Keeping Costs Down</a><a href="../../learn/guardrails/">Safety &amp; Guardrails</a><a href="../../learn/monitoring/">Monitoring Your Chatbot</a></div>
     <div><b>Labs</b><a href="../../labs/attention/">Self-Attention Visualizer</a><a href="../../labs/cost/">LLM Cost &amp; Latency Estimator</a><a href="../../labs/gradient/">Gradient Descent Playground</a><a href="../../labs/metrics/">Precision, Recall &amp; Thresholds</a><a href="../../labs/neural/">Neural Network Playground</a><a href="../../labs/overfit/">Overfitting &amp; Regularization</a><a href="../../labs/rag/">RAG Retrieval Lab</a><a href="../../labs/sampling/">Temperature &amp; Sampling</a><a href="../../labs/tokenizer/">BPE Tokenizer Lab</a></div>
   </nav>
   <p>⚠ AI Engineer Lab — © 2026 Hassan Tariq. Source code is copyright protected.</p>

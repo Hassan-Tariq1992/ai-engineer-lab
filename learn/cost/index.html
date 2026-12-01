@@ -3,29 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cost Optimization Explained Visually — Learn AI | AI Engineer Lab</title>
-<meta name="description" content="LLM costs scale with tokens × price. Cache, route, trim prompts and cap outputs. Free interactive AI in Production lesson with analogy, code, quiz and a…">
+<title>Keeping Costs Down Explained Visually — Learn AI | AI Engineer Lab</title>
+<meta name="description" content="You pay for every token in and out. Shorter prompts, caching and smaller models cut the bill. Free interactive AI in Production lesson with analogy, code,…">
 <meta name="author" content="Hassan Tariq">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://hassan-tariq1992.github.io/ai-engineer-lab/learn/cost/">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AI Engineer Lab">
-<meta property="og:title" content="Cost Optimization Explained Visually — Learn AI | AI Engineer Lab">
-<meta property="og:description" content="LLM costs scale with tokens × price. Cache, route, trim prompts and cap outputs. Free interactive AI in Production lesson with analogy, code, quiz and a…">
+<meta property="og:title" content="Keeping Costs Down Explained Visually — Learn AI | AI Engineer Lab">
+<meta property="og:description" content="You pay for every token in and out. Shorter prompts, caching and smaller models cut the bill. Free interactive AI in Production lesson with analogy, code,…">
 <meta property="og:url" content="https://hassan-tariq1992.github.io/ai-engineer-lab/learn/cost/">
 <meta property="og:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Cost Optimization Explained Visually — Learn AI | AI Engineer Lab">
-<meta name="twitter:description" content="LLM costs scale with tokens × price. Cache, route, trim prompts and cap outputs. Free interactive AI in Production lesson with analogy, code, quiz and a…">
+<meta name="twitter:title" content="Keeping Costs Down Explained Visually — Learn AI | AI Engineer Lab">
+<meta name="twitter:description" content="You pay for every token in and out. Shorter prompts, caching and smaller models cut the bill. Free interactive AI in Production lesson with analogy, code,…">
 <meta name="twitter:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/styles.css?v=5">
+<link rel="stylesheet" href="../../css/styles.css?v=6">
 <script>try{var t=localStorage.getItem('ailab.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","LearningResource"],"headline":"Cost Optimization","description":"LLM costs scale with tokens × price. Cache, route, trim prompts and cap outputs.","author":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"publisher":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"datePublished":"2026-11-30","dateModified":"2026-11-30","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"Advanced","learningResourceType":"Lesson","about":["AI in Production","Artificial intelligence","Machine learning"],"mainEntityOfPage":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/cost/","image":"https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Your system prompt is 6,000 tokens and identical for every request. Best optimization?","acceptedAnswer":{"@type":"Answer","text":"Prompt caching. Caching the shared prefix avoids re-paying full price (and latency) for it on every call."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn AI","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/"},{"@type":"ListItem","position":2,"name":"Cost Optimization","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/cost/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","LearningResource"],"headline":"Keeping Costs Down","description":"You pay for every token in and out. Shorter prompts, caching and smaller models cut the bill.","author":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"publisher":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"datePublished":"2026-11-30","dateModified":"2026-12-01","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"Advanced","learningResourceType":"Lesson","about":["AI in Production","Artificial intelligence","Machine learning"],"mainEntityOfPage":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/cost/","image":"https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Every request starts with the same 6,000-token instructions. What is the best saving?","acceptedAnswer":{"@type":"Answer","text":"Prompt caching. Caching the repeated part means you don't pay full price for it every time."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn AI","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/"},{"@type":"ListItem","position":2,"name":"Keeping Costs Down","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/cost/"}]}</script>
 </head>
 <body>
 <header class="topbar">
@@ -38,43 +38,38 @@
 <main class="main" style="padding-top:28px">
 <article class="container">
   <div class="breadcrumb"><a href="../../learn/">Learn AI</a> · <a href="../../learn/#prod">AI in Production</a></div>
-  <h1>Cost Optimization</h1>
-  <p class="lead">LLM costs scale with tokens × price. Cache, route, trim prompts and cap outputs.</p>
-  <div><span class="tag pro">✓ Routing</span><span class="tag pro">✓ Caching</span><span class="tag con">✗ Quality risk if over-optimized</span></div>
-  <div class="callout analogy"><div class="callout-title">💡 Analogy</div>A taxi meter running on every word in and out — shorter trips, shared rides and cheaper cars all cut the bill.</div>
+  <h1>Keeping Costs Down</h1>
+  <p class="lead">You pay for every token in and out. Shorter prompts, caching and smaller models cut the bill.</p>
+  <div><span class="tag pro">✓ Big savings possible</span><span class="tag con">✗ Quality can drop if you cut too much</span></div>
+  <div class="callout analogy"><div class="callout-title">💡 Analogy</div>A taxi meter that runs on every word you send and receive. Shorter trips and cheaper cars mean smaller bills.</div>
   
-      <p><b>Cost per request ≈ input_tokens × input_price + output_tokens × output_price</b>. Output tokens are usually several times pricier than input tokens.</p>
-      <h3>Levers</h3>
-      <ul>
-        <li><b>Model routing / cascades</b> — cheap model first, escalate only when needed.</li>
-        <li><b>Prompt caching</b> — big discounts on repeated prefixes.</li>
-        <li><b>Semantic / exact response caching</b> — reuse answers for repeated questions.</li>
-        <li><b>Trim context</b> — fewer, better RAG chunks; summarize long histories.</li>
-        <li><b>Cap max_tokens</b> & ask for concise formats.</li>
-        <li><b>Batch APIs</b> for offline jobs — often ~50% cheaper.</li>
-      </ul>
-  <h2>Cost Optimization in code</h2><pre><code>def route(query):
-    if classifier(query) == &quot;simple&quot;:
-        return small_model(query)        # ~10-20x cheaper
-    return large_model(query)</code></pre>
-  <div class="callout real"><div class="callout-title">🌍 Real world</div>A common pattern: 70–80% of traffic can be served by a small model, with only hard cases escalated to the frontier model.</div>
+  <h2>🎯 The big idea</h2><p>LLM providers charge per token: <b>cost = input tokens × input price + output tokens × output price</b>. Output tokens usually cost several times more than input tokens.</p>
+  <h2>🪜 How it works</h2><ol><li><b>Measure first</b> — log tokens and cost per conversation.</li><li><b>Trim the prompt</b> — send fewer, better document chunks; summarise long chat histories.</li><li><b>Cap the answer length</b> (<code>max_tokens</code>) and ask for concise replies.</li><li><b>Prompt caching</b> — if every request starts with the same long instructions, caching makes that part much cheaper.</li><li><b>Route</b> — send easy questions to a small, cheap model; only hard ones to the big model.</li><li><b>Cache answers</b> to frequently asked questions.</li></ol>
+  <h2>🧩 Example</h2><p>A bot sends a 6,000-token system prompt with every message. Turning on prompt caching and routing simple questions to a small model can cut the bill by more than half — try it in the cost lab.</p>
+  
+  <h2>📌 Remember</h2><ul><li>Tokens = money. Measure them.</li><li>Output is pricier than input — keep answers focused.</li><li>After every cost cut, re-run your test set to make sure quality didn't drop.</li></ul>
+  <h2>Keeping Costs Down in code</h2><pre><code>def answer(question):
+    if is_simple(question):              # e.g. greetings, FAQs
+        return small_model(question)     # much cheaper
+    return big_model(question)</code></pre>
+  <div class="callout real"><div class="callout-title">🌍 Real world</div>In many chatbots, most questions are simple and can be handled by a small model; only a minority need the big one.</div>
   <a class="card link" href="../../#/lab/cost" style="margin:24px 0;display:flex;gap:16px;align-items:center"><span style="font-size:34px">💸</span><div><div class="callout-title">Practice in the interactive lab</div><h3 style="margin:0">LLM Cost &amp; Latency Estimator</h3><div class="small muted">Model a production LLM feature: tokens, caching, routing and streaming → monthly cost and latency.</div></div><span style="margin-left:auto;font-size:22px">→</span></a>
   <h2>Check your understanding</h2>
-  <details class="qa"><summary>1. Your system prompt is 6,000 tokens and identical for every request. Best optimization?</summary><div class="qa-body"><p><b>Answer:</b> Prompt caching</p><p>Caching the shared prefix avoids re-paying full price (and latency) for it on every call.</p></div></details>
+  <details class="qa"><summary>1. Every request starts with the same 6,000-token instructions. What is the best saving?</summary><div class="qa-body"><p><b>Answer:</b> Prompt caching</p><p>Caching the repeated part means you don&#39;t pay full price for it every time.</p></div></details>
   <p style="margin-top:18px"><a class="btn primary" href="../../#/learn/cost">Take the interactive quiz &amp; track progress →</a></p>
   <nav class="concept-footer">
-    <a class="btn ghost" href="../../learn/serving/">← Serving: Latency &amp; Throughput</a>
+    <a class="btn ghost" href="../../learn/serving/">← Making It Fast</a>
     <a class="btn ghost" href="../../learn/guardrails/">Safety &amp; Guardrails →</a>
   </nav>
 </article>
 </main>
 <footer class="site-footer seo-footer">
   <nav class="seo-links">
-    <div><b>ML Foundations</b><a href="../../learn/what-is-ml/">What is Machine Learning?</a><a href="../../learn/linear-regression/">Linear Regression &amp; Loss</a><a href="../../learn/gradient-descent/">Gradient Descent</a><a href="../../learn/overfitting/">Overfitting &amp; Bias-Variance</a><a href="../../learn/classification-metrics/">Classification Metrics</a></div>
-    <div><b>Deep Learning</b><a href="../../learn/neural-networks/">Neurons, Layers &amp; Activations</a><a href="../../learn/backpropagation/">Backpropagation</a><a href="../../learn/training-tricks/">Training Deep Networks</a></div>
-    <div><b>Transformers &amp; LLMs</b><a href="../../learn/tokenization/">Tokenization</a><a href="../../learn/embeddings/">Embeddings &amp; Vector Similarity</a><a href="../../learn/attention/">Self-Attention</a><a href="../../learn/transformer/">The Transformer &amp; LLM Training</a><a href="../../learn/sampling/">Decoding: Temperature, Top-k, Top-p</a></div>
-    <div><b>LLM Engineering</b><a href="../../learn/prompting/">Prompt Engineering</a><a href="../../learn/rag/">Retrieval-Augmented Generation (RAG)</a><a href="../../learn/agents/">Tool Use &amp; Agents</a><a href="../../learn/fine-tuning/">Fine-tuning &amp; LoRA</a><a href="../../learn/evaluation/">Evaluating LLM Apps</a></div>
-    <div><b>AI in Production</b><a href="../../learn/serving/">Serving: Latency &amp; Throughput</a><a href="../../learn/cost/">Cost Optimization</a><a href="../../learn/guardrails/">Safety &amp; Guardrails</a><a href="../../learn/monitoring/">Observability &amp; Drift</a></div>
+    <div><b>ML Foundations</b><a href="../../learn/what-is-ml/">What is Machine Learning?</a><a href="../../learn/linear-regression/">Linear Regression &amp; Loss</a><a href="../../learn/gradient-descent/">Gradient Descent</a><a href="../../learn/overfitting/">Overfitting</a><a href="../../learn/classification-metrics/">Precision &amp; Recall</a></div>
+    <div><b>Deep Learning</b><a href="../../learn/neural-networks/">Neural Networks</a><a href="../../learn/backpropagation/">Backpropagation</a><a href="../../learn/training-tricks/">Training Tips</a></div>
+    <div><b>Transformers &amp; LLMs</b><a href="../../learn/tokenization/">Tokens</a><a href="../../learn/embeddings/">Embeddings</a><a href="../../learn/attention/">Attention</a><a href="../../learn/transformer/">How LLMs Are Made</a><a href="../../learn/sampling/">Temperature</a></div>
+    <div><b>LLM Engineering</b><a href="../../learn/prompting/">Prompt Engineering</a><a href="../../learn/rag/">RAG: Chatbots That Know Your Documents</a><a href="../../learn/agents/">Tools &amp; Agents</a><a href="../../learn/fine-tuning/">Fine-tuning: Training on Your Data</a><a href="../../learn/evaluation/">Testing Your Chatbot</a></div>
+    <div><b>AI in Production</b><a href="../../learn/serving/">Making It Fast</a><a href="../../learn/cost/">Keeping Costs Down</a><a href="../../learn/guardrails/">Safety &amp; Guardrails</a><a href="../../learn/monitoring/">Monitoring Your Chatbot</a></div>
     <div><b>Labs</b><a href="../../labs/attention/">Self-Attention Visualizer</a><a href="../../labs/cost/">LLM Cost &amp; Latency Estimator</a><a href="../../labs/gradient/">Gradient Descent Playground</a><a href="../../labs/metrics/">Precision, Recall &amp; Thresholds</a><a href="../../labs/neural/">Neural Network Playground</a><a href="../../labs/overfit/">Overfitting &amp; Regularization</a><a href="../../labs/rag/">RAG Retrieval Lab</a><a href="../../labs/sampling/">Temperature &amp; Sampling</a><a href="../../labs/tokenizer/">BPE Tokenizer Lab</a></div>
   </nav>
   <p>⚠ AI Engineer Lab — © 2026 Hassan Tariq. Source code is copyright protected.</p>

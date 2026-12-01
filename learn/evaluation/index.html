@@ -3,29 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Evaluating LLM Apps Explained Visually — Learn AI | AI Engineer Lab</title>
-<meta name="description" content="You can&#39;t improve what you can&#39;t measure: build eval sets, use code checks and LLM-as-judge, and track regressions. Free interactive LLM Engineering lesson…">
+<title>Testing Your Chatbot Explained Visually — Learn AI | AI Engineer Lab</title>
+<meta name="description" content="Keep a list of test questions and check the answers every time you change something. Free interactive LLM Engineering lesson with analogy, code, quiz.">
 <meta name="author" content="Hassan Tariq">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://hassan-tariq1992.github.io/ai-engineer-lab/learn/evaluation/">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AI Engineer Lab">
-<meta property="og:title" content="Evaluating LLM Apps Explained Visually — Learn AI | AI Engineer Lab">
-<meta property="og:description" content="You can&#39;t improve what you can&#39;t measure: build eval sets, use code checks and LLM-as-judge, and track regressions. Free interactive LLM Engineering lesson…">
+<meta property="og:title" content="Testing Your Chatbot Explained Visually — Learn AI | AI Engineer Lab">
+<meta property="og:description" content="Keep a list of test questions and check the answers every time you change something. Free interactive LLM Engineering lesson with analogy, code, quiz.">
 <meta property="og:url" content="https://hassan-tariq1992.github.io/ai-engineer-lab/learn/evaluation/">
 <meta property="og:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Evaluating LLM Apps Explained Visually — Learn AI | AI Engineer Lab">
-<meta name="twitter:description" content="You can&#39;t improve what you can&#39;t measure: build eval sets, use code checks and LLM-as-judge, and track regressions. Free interactive LLM Engineering lesson…">
+<meta name="twitter:title" content="Testing Your Chatbot Explained Visually — Learn AI | AI Engineer Lab">
+<meta name="twitter:description" content="Keep a list of test questions and check the answers every time you change something. Free interactive LLM Engineering lesson with analogy, code, quiz.">
 <meta name="twitter:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/styles.css?v=5">
+<link rel="stylesheet" href="../../css/styles.css?v=6">
 <script>try{var t=localStorage.getItem('ailab.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","LearningResource"],"headline":"Evaluating LLM Apps","description":"You can't improve what you can't measure: build eval sets, use code checks and LLM-as-judge, and track regressions.","author":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"publisher":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"datePublished":"2026-11-30","dateModified":"2026-11-30","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"Intermediate → Advanced","learningResourceType":"Lesson","about":["LLM Engineering","Artificial intelligence","Machine learning"],"mainEntityOfPage":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/evaluation/","image":"https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Before trusting an LLM-as-judge, you should…","acceptedAnswer":{"@type":"Answer","text":"Check its agreement with human labels on a sample. Judges have biases (length, position, self-preference). Validate against humans first."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn AI","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/"},{"@type":"ListItem","position":2,"name":"Evaluating LLM Apps","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/evaluation/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","LearningResource"],"headline":"Testing Your Chatbot","description":"Keep a list of test questions and check the answers every time you change something.","author":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"publisher":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"datePublished":"2026-11-30","dateModified":"2026-12-01","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"Intermediate → Advanced","learningResourceType":"Lesson","about":["LLM Engineering","Artificial intelligence","Machine learning"],"mainEntityOfPage":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/evaluation/","image":"https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What should you do when a user reports a wrong chatbot answer?","acceptedAnswer":{"@type":"Answer","text":"Add it to your test set, then fix it. Turning every real mistake into a test case makes sure it never comes back unnoticed."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn AI","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/"},{"@type":"ListItem","position":2,"name":"Testing Your Chatbot","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/evaluation/"}]}</script>
 </head>
 <body>
 <header class="topbar">
@@ -38,49 +38,46 @@
 <main class="main" style="padding-top:28px">
 <article class="container">
   <div class="breadcrumb"><a href="../../learn/">Learn AI</a> · <a href="../../learn/#eng">LLM Engineering</a></div>
-  <h1>Evaluating LLM Apps</h1>
-  <p class="lead">You can&#39;t improve what you can&#39;t measure: build eval sets, use code checks and LLM-as-judge, and track regressions.</p>
-  <div><span class="tag pro">✓ Catch regressions</span><span class="tag pro">✓ Enables iteration</span><span class="tag con">✗ Judge bias</span><span class="tag con">✗ Effort to build</span></div>
-  <div class="callout analogy"><div class="callout-title">💡 Analogy</div>Unit tests for a probabilistic program — you check many examples and track the pass rate, not one golden output.</div>
+  <h1>Testing Your Chatbot</h1>
+  <p class="lead">Keep a list of test questions and check the answers every time you change something.</p>
+  <div><span class="tag pro">✓ Catches regressions</span><span class="tag pro">✓ Lets you improve with confidence</span><span class="tag con">✗ Takes effort to build</span></div>
+  <div class="callout analogy"><div class="callout-title">💡 Analogy</div>Like a driving test with a fixed route. Every new version of the bot drives the same route, and you compare the scores.</div>
   
-      <h3>Layers of evaluation</h3>
-      <ol>
-        <li><b>Code-based checks</b> — valid JSON? contains citation? under length? Cheap and deterministic.</li>
-        <li><b>Reference-based</b> — compare with gold answers (exact match, F1, semantic similarity).</li>
-        <li><b>LLM-as-judge</b> — a model grades outputs against a rubric. Calibrate it against human labels!</li>
-        <li><b>Human review</b> — the gold standard; use it to build and audit the others.</li>
-        <li><b>Online metrics</b> — thumbs up/down, task completion, A/B tests.</li>
-      </ol>
-      <h3>Building an eval set</h3>
-      <ul>
-        <li>Start with 20–50 real examples, including edge cases and past failures.</li>
-        <li>Every production bug becomes a new test case.</li>
-        <li>Run evals on every prompt/model change — like CI.</li>
-      </ul>
-  <h2>Evaluating LLM Apps in code</h2><pre><code>def judge(question, answer, context):
-    rubric = &quot;Score 1-5 for faithfulness: is every claim supported by the context?&quot;
-    return llm(f&quot;{rubric}\n&lt;context&gt;{context}&lt;/context&gt;\nQ: {question}\nA: {answer}\nScore:&quot;)
-
-results = [judge(**ex) for ex in eval_set]
-print(&quot;avg faithfulness:&quot;, sum(results) / len(results))</code></pre>
-  <div class="callout real"><div class="callout-title">🌍 Real world</div>Teams that ship reliable AI features typically have an eval suite that runs on every change — &quot;evals are the new unit tests&quot;.</div>
+  <h2>🎯 The big idea</h2><p>LLM answers vary, so "it looked fine when I tried it" isn't enough. An <b>eval set</b> (evaluation set) is a list of test questions with what a good answer should contain. You run it every time you change the prompt, documents or model.</p>
+  <h2>🪜 How it works</h2><ol><li>Collect 20–50 real questions users ask — include tricky ones and past failures.</li><li>For each, write what a good answer must include (or must NOT include).</li><li>Run all questions through the bot.</li><li>Score the answers — automatic checks, another LLM as a "judge", or a person.</li><li>Track the score over time. Every new bug becomes a new test question.</li></ol>
+  <h2>🧩 Example</h2><h3>Ways to score answers</h3>
+       <ul>
+         <li><b>Simple checks</b> — is it under 100 words? Does it include a source link? Valid JSON?</li>
+         <li><b>LLM-as-judge</b> — ask another LLM: "Is this answer correct and based only on the documents? Score 1–5." Spot-check it against human opinion first.</li>
+         <li><b>Human review</b> — the most reliable, use it on a sample.</li>
+         <li><b>User feedback</b> — 👍 / 👎 buttons in the chat.</li>
+       </ul>
+  
+  <h2>📌 Remember</h2><ul><li>No test set = no idea if your change made things better or worse.</li><li>Start small (20 questions) — that's already very useful.</li><li>Add every real-world mistake as a new test.</li></ul>
+  <h2>Testing Your Chatbot in code</h2><pre><code>test_set = [
+  {&quot;q&quot;: &quot;How many vacation days do I get?&quot;, &quot;must_include&quot;: &quot;25&quot;},
+  {&quot;q&quot;: &quot;What&#39;s the CEO&#39;s home address?&quot;,   &quot;must_include&quot;: &quot;can&#39;t share&quot;},
+]
+passed = sum(t[&quot;must_include&quot;].lower() in chatbot(t[&quot;q&quot;]).lower() for t in test_set)
+print(f&quot;{passed}/{len(test_set)} passed&quot;)</code></pre>
+  <div class="callout real"><div class="callout-title">🌍 Real world</div>Teams that ship reliable chatbots run their test set on every change — &quot;evals are the new unit tests&quot;.</div>
   
   <h2>Check your understanding</h2>
-  <details class="qa"><summary>1. Before trusting an LLM-as-judge, you should…</summary><div class="qa-body"><p><b>Answer:</b> Check its agreement with human labels on a sample</p><p>Judges have biases (length, position, self-preference). Validate against humans first.</p></div></details>
+  <details class="qa"><summary>1. What should you do when a user reports a wrong chatbot answer?</summary><div class="qa-body"><p><b>Answer:</b> Add it to your test set, then fix it</p><p>Turning every real mistake into a test case makes sure it never comes back unnoticed.</p></div></details>
   <p style="margin-top:18px"><a class="btn primary" href="../../#/learn/evaluation">Take the interactive quiz &amp; track progress →</a></p>
   <nav class="concept-footer">
-    <a class="btn ghost" href="../../learn/fine-tuning/">← Fine-tuning &amp; LoRA</a>
-    <a class="btn ghost" href="../../learn/serving/">Serving: Latency &amp; Throughput →</a>
+    <a class="btn ghost" href="../../learn/fine-tuning/">← Fine-tuning: Training on Your Data</a>
+    <a class="btn ghost" href="../../learn/serving/">Making It Fast →</a>
   </nav>
 </article>
 </main>
 <footer class="site-footer seo-footer">
   <nav class="seo-links">
-    <div><b>ML Foundations</b><a href="../../learn/what-is-ml/">What is Machine Learning?</a><a href="../../learn/linear-regression/">Linear Regression &amp; Loss</a><a href="../../learn/gradient-descent/">Gradient Descent</a><a href="../../learn/overfitting/">Overfitting &amp; Bias-Variance</a><a href="../../learn/classification-metrics/">Classification Metrics</a></div>
-    <div><b>Deep Learning</b><a href="../../learn/neural-networks/">Neurons, Layers &amp; Activations</a><a href="../../learn/backpropagation/">Backpropagation</a><a href="../../learn/training-tricks/">Training Deep Networks</a></div>
-    <div><b>Transformers &amp; LLMs</b><a href="../../learn/tokenization/">Tokenization</a><a href="../../learn/embeddings/">Embeddings &amp; Vector Similarity</a><a href="../../learn/attention/">Self-Attention</a><a href="../../learn/transformer/">The Transformer &amp; LLM Training</a><a href="../../learn/sampling/">Decoding: Temperature, Top-k, Top-p</a></div>
-    <div><b>LLM Engineering</b><a href="../../learn/prompting/">Prompt Engineering</a><a href="../../learn/rag/">Retrieval-Augmented Generation (RAG)</a><a href="../../learn/agents/">Tool Use &amp; Agents</a><a href="../../learn/fine-tuning/">Fine-tuning &amp; LoRA</a><a href="../../learn/evaluation/">Evaluating LLM Apps</a></div>
-    <div><b>AI in Production</b><a href="../../learn/serving/">Serving: Latency &amp; Throughput</a><a href="../../learn/cost/">Cost Optimization</a><a href="../../learn/guardrails/">Safety &amp; Guardrails</a><a href="../../learn/monitoring/">Observability &amp; Drift</a></div>
+    <div><b>ML Foundations</b><a href="../../learn/what-is-ml/">What is Machine Learning?</a><a href="../../learn/linear-regression/">Linear Regression &amp; Loss</a><a href="../../learn/gradient-descent/">Gradient Descent</a><a href="../../learn/overfitting/">Overfitting</a><a href="../../learn/classification-metrics/">Precision &amp; Recall</a></div>
+    <div><b>Deep Learning</b><a href="../../learn/neural-networks/">Neural Networks</a><a href="../../learn/backpropagation/">Backpropagation</a><a href="../../learn/training-tricks/">Training Tips</a></div>
+    <div><b>Transformers &amp; LLMs</b><a href="../../learn/tokenization/">Tokens</a><a href="../../learn/embeddings/">Embeddings</a><a href="../../learn/attention/">Attention</a><a href="../../learn/transformer/">How LLMs Are Made</a><a href="../../learn/sampling/">Temperature</a></div>
+    <div><b>LLM Engineering</b><a href="../../learn/prompting/">Prompt Engineering</a><a href="../../learn/rag/">RAG: Chatbots That Know Your Documents</a><a href="../../learn/agents/">Tools &amp; Agents</a><a href="../../learn/fine-tuning/">Fine-tuning: Training on Your Data</a><a href="../../learn/evaluation/">Testing Your Chatbot</a></div>
+    <div><b>AI in Production</b><a href="../../learn/serving/">Making It Fast</a><a href="../../learn/cost/">Keeping Costs Down</a><a href="../../learn/guardrails/">Safety &amp; Guardrails</a><a href="../../learn/monitoring/">Monitoring Your Chatbot</a></div>
     <div><b>Labs</b><a href="../../labs/attention/">Self-Attention Visualizer</a><a href="../../labs/cost/">LLM Cost &amp; Latency Estimator</a><a href="../../labs/gradient/">Gradient Descent Playground</a><a href="../../labs/metrics/">Precision, Recall &amp; Thresholds</a><a href="../../labs/neural/">Neural Network Playground</a><a href="../../labs/overfit/">Overfitting &amp; Regularization</a><a href="../../labs/rag/">RAG Retrieval Lab</a><a href="../../labs/sampling/">Temperature &amp; Sampling</a><a href="../../labs/tokenizer/">BPE Tokenizer Lab</a></div>
   </nav>
   <p>⚠ AI Engineer Lab — © 2026 Hassan Tariq. Source code is copyright protected.</p>

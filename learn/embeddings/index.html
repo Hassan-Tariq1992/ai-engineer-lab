@@ -3,29 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Embeddings &amp; Vector Similarity Explained Visually — Learn AI | AI Engineer Lab</title>
-<meta name="description" content="Turn text into vectors so that similar meanings end up close together in space. Free interactive Transformers &amp; LLMs lesson with analogy, code, quiz and a…">
+<title>Embeddings Explained Visually — Learn AI | AI Engineer Lab</title>
+<meta name="description" content="Embeddings turn text into a list of numbers so that texts with similar meaning get similar numbers. Free interactive Transformers &amp; LLMs lesson with…">
 <meta name="author" content="Hassan Tariq">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://hassan-tariq1992.github.io/ai-engineer-lab/learn/embeddings/">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AI Engineer Lab">
-<meta property="og:title" content="Embeddings &amp; Vector Similarity Explained Visually — Learn AI | AI Engineer Lab">
-<meta property="og:description" content="Turn text into vectors so that similar meanings end up close together in space. Free interactive Transformers &amp; LLMs lesson with analogy, code, quiz and a…">
+<meta property="og:title" content="Embeddings Explained Visually — Learn AI | AI Engineer Lab">
+<meta property="og:description" content="Embeddings turn text into a list of numbers so that texts with similar meaning get similar numbers. Free interactive Transformers &amp; LLMs lesson with…">
 <meta property="og:url" content="https://hassan-tariq1992.github.io/ai-engineer-lab/learn/embeddings/">
 <meta property="og:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Embeddings &amp; Vector Similarity Explained Visually — Learn AI | AI Engineer Lab">
-<meta name="twitter:description" content="Turn text into vectors so that similar meanings end up close together in space. Free interactive Transformers &amp; LLMs lesson with analogy, code, quiz and a…">
+<meta name="twitter:title" content="Embeddings Explained Visually — Learn AI | AI Engineer Lab">
+<meta name="twitter:description" content="Embeddings turn text into a list of numbers so that texts with similar meaning get similar numbers. Free interactive Transformers &amp; LLMs lesson with…">
 <meta name="twitter:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/styles.css?v=5">
+<link rel="stylesheet" href="../../css/styles.css?v=6">
 <script>try{var t=localStorage.getItem('ailab.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","LearningResource"],"headline":"Embeddings & Vector Similarity","description":"Turn text into vectors so that similar meanings end up close together in space.","author":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"publisher":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"datePublished":"2026-11-30","dateModified":"2026-11-30","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"Intermediate","learningResourceType":"Lesson","about":["Transformers & LLMs","Artificial intelligence","Machine learning"],"mainEntityOfPage":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/embeddings/","image":"https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why can't you compare embeddings from two different embedding models?","acceptedAnswer":{"@type":"Answer","text":"They have different vector spaces. Each model learns its own coordinate system; the dimensions don't mean the same things."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn AI","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/"},{"@type":"ListItem","position":2,"name":"Embeddings & Vector Similarity","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/embeddings/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","LearningResource"],"headline":"Embeddings","description":"Embeddings turn text into a list of numbers so that texts with similar meaning get similar numbers.","author":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"publisher":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"datePublished":"2026-11-30","dateModified":"2026-12-01","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"Intermediate","learningResourceType":"Lesson","about":["Transformers & LLMs","Artificial intelligence","Machine learning"],"mainEntityOfPage":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/embeddings/","image":"https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does an embedding capture?","acceptedAnswer":{"@type":"Answer","text":"The meaning of the text, as numbers. Embeddings place similar meanings close together, even with different words."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn AI","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/"},{"@type":"ListItem","position":2,"name":"Embeddings","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/embeddings/"}]}</script>
 </head>
 <body>
 <header class="topbar">
@@ -38,45 +38,39 @@
 <main class="main" style="padding-top:28px">
 <article class="container">
   <div class="breadcrumb"><a href="../../learn/">Learn AI</a> · <a href="../../learn/#llm">Transformers &amp; LLMs</a></div>
-  <h1>Embeddings &amp; Vector Similarity</h1>
-  <p class="lead">Turn text into vectors so that similar meanings end up close together in space.</p>
-  <div><span class="tag pro">✓ Semantic, not keyword</span><span class="tag pro">✓ Cheap to compute</span><span class="tag con">✗ Misses exact terms (IDs, codes)</span><span class="tag con">✗ Model-specific — can&#39;t mix</span></div>
-  <div class="callout analogy"><div class="callout-title">💡 Analogy</div>A giant map of meaning: &quot;cat&quot; lives near &quot;kitten&quot;, far from &quot;spreadsheet&quot;. Distance on the map = difference in meaning.</div>
+  <h1>Embeddings</h1>
+  <p class="lead">Embeddings turn text into a list of numbers so that texts with similar meaning get similar numbers.</p>
+  <div><span class="tag pro">✓ Matches meaning, not just words</span><span class="tag pro">✓ Cheap</span><span class="tag con">✗ Weak on exact codes/IDs</span></div>
+  <div class="callout analogy"><div class="callout-title">💡 Analogy</div>A map of meaning. &quot;Cat&quot; sits near &quot;kitten&quot;, far away from &quot;invoice&quot;. Closeness on the map = closeness in meaning.</div>
   
-      <p>An embedding model maps text → a vector (e.g. 768 or 1536 numbers). We compare vectors with <b>cosine similarity</b>:</p>
-      <pre><code>cos(a, b) = (a · b) / (‖a‖ ‖b‖)    # 1 = same direction, 0 = unrelated</code></pre>
-      <h3>Uses</h3>
-      <ul>
-        <li>Semantic search & RAG retrieval</li>
-        <li>Clustering, deduplication, recommendations</li>
-        <li>Classification with tiny amounts of labelled data</li>
-      </ul>
-      <h3>Vector databases</h3>
-      <p>Comparing a query to millions of vectors exactly is slow, so vector DBs use <b>Approximate Nearest Neighbour (ANN)</b> indexes like HNSW or IVF — trading a little recall for huge speed.</p>
-  <h2>Embeddings &amp; Vector Similarity in code</h2><pre><code>import numpy as np
-def cosine(a, b): return a @ b / (np.linalg.norm(a) * np.linalg.norm(b))
-
-q = embed(&quot;How do I reset my password?&quot;)
-docs = [embed(d) for d in corpus]
-best = sorted(range(len(docs)), key=lambda i: -cosine(q, docs[i]))[:3]</code></pre>
-  <div class="callout real"><div class="callout-title">🌍 Real world</div>Production search often uses hybrid retrieval: BM25 keyword search + vector search, merged and then reranked.</div>
+  <h2>🎯 The big idea</h2><p>Computers can't compare meanings directly. An <b>embedding model</b> turns any text into a long list of numbers (a <b>vector</b>). Texts that mean similar things end up with similar vectors — even if they use different words.</p>
+  <h2>🪜 How it works</h2><ol><li>Send a piece of text to an embedding model.</li><li>Get back a vector, e.g. 1,536 numbers.</li><li>To compare two texts, compare their vectors. The usual score is <b>cosine similarity</b>: 1 = same meaning, 0 = unrelated.</li><li>Store many vectors in a <b>vector database</b> so you can quickly find the closest ones.</li></ol>
+  <h2>🧩 Example</h2><p>"How do I reset my password?" and "I forgot my login" share almost no words, but their embeddings are very close. That's why embeddings are great for search.</p>
+  
+  <h2>📌 Remember</h2><ul><li>Embedding = meaning as numbers.</li><li>Similar meaning → close vectors.</li><li>This is the engine behind chatbots that answer from your documents (RAG).</li><li>Embeddings from different models can't be mixed.</li></ul>
+  <h2>Embeddings in code</h2><pre><code>q = embed(&quot;How do I reset my password?&quot;)
+docs = [embed(text) for text in help_articles]
+# find the article whose meaning is closest to the question
+best = max(range(len(docs)), key=lambda i: cosine(q, docs[i]))
+print(help_articles[best])</code></pre>
+  <div class="callout real"><div class="callout-title">🌍 Real world</div>Many company search tools combine embedding search with normal keyword search to get the best of both.</div>
   <a class="card link" href="../../#/lab/rag" style="margin:24px 0;display:flex;gap:16px;align-items:center"><span style="font-size:34px">📚</span><div><div class="callout-title">Practice in the interactive lab</div><h3 style="margin:0">RAG Retrieval Lab</h3><div class="small muted">Tune chunk size, overlap, top-k and search type. See which chunks reach the prompt — and which answers get lost.</div></div><span style="margin-left:auto;font-size:22px">→</span></a>
   <h2>Check your understanding</h2>
-  <details class="qa"><summary>1. Why can&#39;t you compare embeddings from two different embedding models?</summary><div class="qa-body"><p><b>Answer:</b> They have different vector spaces</p><p>Each model learns its own coordinate system; the dimensions don&#39;t mean the same things.</p></div></details>
+  <details class="qa"><summary>1. What does an embedding capture?</summary><div class="qa-body"><p><b>Answer:</b> The meaning of the text, as numbers</p><p>Embeddings place similar meanings close together, even with different words.</p></div></details>
   <p style="margin-top:18px"><a class="btn primary" href="../../#/learn/embeddings">Take the interactive quiz &amp; track progress →</a></p>
   <nav class="concept-footer">
-    <a class="btn ghost" href="../../learn/tokenization/">← Tokenization</a>
-    <a class="btn ghost" href="../../learn/attention/">Self-Attention →</a>
+    <a class="btn ghost" href="../../learn/tokenization/">← Tokens</a>
+    <a class="btn ghost" href="../../learn/attention/">Attention →</a>
   </nav>
 </article>
 </main>
 <footer class="site-footer seo-footer">
   <nav class="seo-links">
-    <div><b>ML Foundations</b><a href="../../learn/what-is-ml/">What is Machine Learning?</a><a href="../../learn/linear-regression/">Linear Regression &amp; Loss</a><a href="../../learn/gradient-descent/">Gradient Descent</a><a href="../../learn/overfitting/">Overfitting &amp; Bias-Variance</a><a href="../../learn/classification-metrics/">Classification Metrics</a></div>
-    <div><b>Deep Learning</b><a href="../../learn/neural-networks/">Neurons, Layers &amp; Activations</a><a href="../../learn/backpropagation/">Backpropagation</a><a href="../../learn/training-tricks/">Training Deep Networks</a></div>
-    <div><b>Transformers &amp; LLMs</b><a href="../../learn/tokenization/">Tokenization</a><a href="../../learn/embeddings/">Embeddings &amp; Vector Similarity</a><a href="../../learn/attention/">Self-Attention</a><a href="../../learn/transformer/">The Transformer &amp; LLM Training</a><a href="../../learn/sampling/">Decoding: Temperature, Top-k, Top-p</a></div>
-    <div><b>LLM Engineering</b><a href="../../learn/prompting/">Prompt Engineering</a><a href="../../learn/rag/">Retrieval-Augmented Generation (RAG)</a><a href="../../learn/agents/">Tool Use &amp; Agents</a><a href="../../learn/fine-tuning/">Fine-tuning &amp; LoRA</a><a href="../../learn/evaluation/">Evaluating LLM Apps</a></div>
-    <div><b>AI in Production</b><a href="../../learn/serving/">Serving: Latency &amp; Throughput</a><a href="../../learn/cost/">Cost Optimization</a><a href="../../learn/guardrails/">Safety &amp; Guardrails</a><a href="../../learn/monitoring/">Observability &amp; Drift</a></div>
+    <div><b>ML Foundations</b><a href="../../learn/what-is-ml/">What is Machine Learning?</a><a href="../../learn/linear-regression/">Linear Regression &amp; Loss</a><a href="../../learn/gradient-descent/">Gradient Descent</a><a href="../../learn/overfitting/">Overfitting</a><a href="../../learn/classification-metrics/">Precision &amp; Recall</a></div>
+    <div><b>Deep Learning</b><a href="../../learn/neural-networks/">Neural Networks</a><a href="../../learn/backpropagation/">Backpropagation</a><a href="../../learn/training-tricks/">Training Tips</a></div>
+    <div><b>Transformers &amp; LLMs</b><a href="../../learn/tokenization/">Tokens</a><a href="../../learn/embeddings/">Embeddings</a><a href="../../learn/attention/">Attention</a><a href="../../learn/transformer/">How LLMs Are Made</a><a href="../../learn/sampling/">Temperature</a></div>
+    <div><b>LLM Engineering</b><a href="../../learn/prompting/">Prompt Engineering</a><a href="../../learn/rag/">RAG: Chatbots That Know Your Documents</a><a href="../../learn/agents/">Tools &amp; Agents</a><a href="../../learn/fine-tuning/">Fine-tuning: Training on Your Data</a><a href="../../learn/evaluation/">Testing Your Chatbot</a></div>
+    <div><b>AI in Production</b><a href="../../learn/serving/">Making It Fast</a><a href="../../learn/cost/">Keeping Costs Down</a><a href="../../learn/guardrails/">Safety &amp; Guardrails</a><a href="../../learn/monitoring/">Monitoring Your Chatbot</a></div>
     <div><b>Labs</b><a href="../../labs/attention/">Self-Attention Visualizer</a><a href="../../labs/cost/">LLM Cost &amp; Latency Estimator</a><a href="../../labs/gradient/">Gradient Descent Playground</a><a href="../../labs/metrics/">Precision, Recall &amp; Thresholds</a><a href="../../labs/neural/">Neural Network Playground</a><a href="../../labs/overfit/">Overfitting &amp; Regularization</a><a href="../../labs/rag/">RAG Retrieval Lab</a><a href="../../labs/sampling/">Temperature &amp; Sampling</a><a href="../../labs/tokenizer/">BPE Tokenizer Lab</a></div>
   </nav>
   <p>⚠ AI Engineer Lab — © 2026 Hassan Tariq. Source code is copyright protected.</p>

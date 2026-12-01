@@ -3,29 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Decoding: Temperature, Top-k, Top-p Explained Visually — Learn AI | AI Engineer Lab</title>
-<meta name="description" content="The model outputs probabilities; the sampling strategy decides how creative or deterministic the text is. Free interactive Transformers &amp; LLMs lesson with…">
+<title>Temperature Explained Visually — Learn AI | AI Engineer Lab</title>
+<meta name="description" content="Temperature controls how &quot;creative&quot; or &quot;predictable&quot; the LLM&#39;s answers are. Free interactive Transformers &amp; LLMs lesson with analogy, code, quiz and a…">
 <meta name="author" content="Hassan Tariq">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://hassan-tariq1992.github.io/ai-engineer-lab/learn/sampling/">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AI Engineer Lab">
-<meta property="og:title" content="Decoding: Temperature, Top-k, Top-p Explained Visually — Learn AI | AI Engineer Lab">
-<meta property="og:description" content="The model outputs probabilities; the sampling strategy decides how creative or deterministic the text is. Free interactive Transformers &amp; LLMs lesson with…">
+<meta property="og:title" content="Temperature Explained Visually — Learn AI | AI Engineer Lab">
+<meta property="og:description" content="Temperature controls how &quot;creative&quot; or &quot;predictable&quot; the LLM&#39;s answers are. Free interactive Transformers &amp; LLMs lesson with analogy, code, quiz and a…">
 <meta property="og:url" content="https://hassan-tariq1992.github.io/ai-engineer-lab/learn/sampling/">
 <meta property="og:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Decoding: Temperature, Top-k, Top-p Explained Visually — Learn AI | AI Engineer Lab">
-<meta name="twitter:description" content="The model outputs probabilities; the sampling strategy decides how creative or deterministic the text is. Free interactive Transformers &amp; LLMs lesson with…">
+<meta name="twitter:title" content="Temperature Explained Visually — Learn AI | AI Engineer Lab">
+<meta name="twitter:description" content="Temperature controls how &quot;creative&quot; or &quot;predictable&quot; the LLM&#39;s answers are. Free interactive Transformers &amp; LLMs lesson with analogy, code, quiz and a…">
 <meta name="twitter:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/styles.css?v=5">
+<link rel="stylesheet" href="../../css/styles.css?v=6">
 <script>try{var t=localStorage.getItem('ailab.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","LearningResource"],"headline":"Decoding: Temperature, Top-k, Top-p","description":"The model outputs probabilities; the sampling strategy decides how creative or deterministic the text is.","author":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"publisher":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"datePublished":"2026-11-30","dateModified":"2026-11-30","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"Intermediate","learningResourceType":"Lesson","about":["Transformers & LLMs","Artificial intelligence","Machine learning"],"mainEntityOfPage":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/sampling/","image":"https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Raising temperature from 0.2 to 1.5 makes the distribution…","acceptedAnswer":{"@type":"Answer","text":"Flatter (more random). Dividing logits by a larger T shrinks differences between them, flattening the softmax."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn AI","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/"},{"@type":"ListItem","position":2,"name":"Decoding: Temperature, Top-k, Top-p","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/sampling/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","LearningResource"],"headline":"Temperature","description":"Temperature controls how \"creative\" or \"predictable\" the LLM's answers are.","author":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"publisher":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"datePublished":"2026-11-30","dateModified":"2026-12-01","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"Intermediate","learningResourceType":"Lesson","about":["Transformers & LLMs","Artificial intelligence","Machine learning"],"mainEntityOfPage":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/sampling/","image":"https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"You are building a customer-support chatbot. Which temperature is a good start?","acceptedAnswer":{"@type":"Answer","text":"0.2 (low). Support answers should be consistent and accurate, so low temperature is best."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn AI","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/"},{"@type":"ListItem","position":2,"name":"Temperature","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/sampling/"}]}</script>
 </head>
 <body>
 <header class="topbar">
@@ -38,48 +38,43 @@
 <main class="main" style="padding-top:28px">
 <article class="container">
   <div class="breadcrumb"><a href="../../learn/">Learn AI</a> · <a href="../../learn/#llm">Transformers &amp; LLMs</a></div>
-  <h1>Decoding: Temperature, Top-k, Top-p</h1>
-  <p class="lead">The model outputs probabilities; the sampling strategy decides how creative or deterministic the text is.</p>
-  <div><span class="tag pro">✓ Control creativity</span><span class="tag con">✗ High T → incoherence</span><span class="tag con">✗ T=0 → repetition</span></div>
-  <div class="callout analogy"><div class="callout-title">💡 Analogy</div>Choosing a restaurant: temperature 0 = always your favourite; high temperature = willing to try weird places; top-p = only consider places that make up 90% of your usual choices.</div>
+  <h1>Temperature</h1>
+  <p class="lead">Temperature controls how &quot;creative&quot; or &quot;predictable&quot; the LLM&#39;s answers are.</p>
+  <div><span class="tag pro">✓ Easy control over style</span><span class="tag con">✗ Too high → nonsense</span><span class="tag con">✗ Too low → repetitive</span></div>
+  <div class="callout analogy"><div class="callout-title">💡 Analogy</div>Picking a restaurant. Low temperature = always your favourite. High temperature = willing to try something surprising.</div>
   
-      <ul>
-        <li><b>Greedy</b> (temperature 0) — always pick the most likely token. Deterministic-ish, can be repetitive.</li>
-        <li><b>Temperature T</b> — divide logits by T before softmax. T&lt;1 sharpens, T&gt;1 flattens.</li>
-        <li><b>Top-k</b> — only keep the k most likely tokens.</li>
-        <li><b>Top-p (nucleus)</b> — keep the smallest set of tokens whose cumulative probability ≥ p.</li>
-      </ul>
-      <h3>Rules of thumb</h3>
-      <ul>
-        <li>Extraction, classification, code → low temperature (0–0.3).</li>
-        <li>Brainstorming, creative writing → higher (0.7–1.0).</li>
-        <li>Tune temperature <i>or</i> top-p, usually not both.</li>
-      </ul>
-  <h2>Decoding: Temperature, Top-k, Top-p in code</h2><pre><code>def sample(logits, T=0.8, top_p=0.9):
-    probs = softmax(logits / T)
-    order = np.argsort(-probs)
-    cum = np.cumsum(probs[order])
-    keep = order[: np.searchsorted(cum, top_p) + 1]
-    p = probs[keep] / probs[keep].sum()
-    return np.random.choice(keep, p=p)</code></pre>
-  <div class="callout real"><div class="callout-title">🌍 Real world</div>Structured-output tasks (JSON extraction) typically run at temperature 0 with schema-constrained decoding.</div>
+  <h2>🎯 The big idea</h2><p>For each next token, the LLM has a list of options with probabilities, e.g. "Paris 90%, Lyon 5%, banana 0.01%". It then <b>picks</b> one. Settings like temperature control how it picks.</p>
+  <h2>🪜 How it works</h2><ol><li><b>Temperature</b> — low (0–0.3) = almost always pick the top choice → predictable. High (0.8–1.2) = more variety → creative but riskier.</li><li><b>Top-p</b> — only consider the most likely options that together make up p% (e.g. 90%). Cuts off the weird long tail.</li><li><b>Top-k</b> — only consider the k most likely options.</li></ol>
+  <h2>🧩 Example</h2><ul>
+         <li>Customer-support chatbot, data extraction, code → <b>low temperature</b> (0–0.3). You want consistent, accurate answers.</li>
+         <li>Marketing ideas, brainstorming, stories → <b>higher temperature</b> (0.7–1.0).</li>
+       </ul>
+  
+  <h2>📌 Remember</h2><ul><li>Low temperature = predictable. High = creative.</li><li>For business chatbots, start low.</li><li>Change temperature <i>or</i> top-p, usually not both.</li></ul>
+  <h2>Temperature in code</h2><pre><code>response = client.messages.create(
+    model=MODEL,
+    temperature=0.2,          # low = consistent answers for a support bot
+    max_tokens=500,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: question}],
+)</code></pre>
+  <div class="callout real"><div class="callout-title">🌍 Real world</div>Support bots and &quot;extract data into JSON&quot; tasks almost always run at temperature 0 or close to it.</div>
   <a class="card link" href="../../#/lab/sampling" style="margin:24px 0;display:flex;gap:16px;align-items:center"><span style="font-size:34px">🎲</span><div><div class="callout-title">Practice in the interactive lab</div><h3 style="margin:0">Temperature &amp; Sampling</h3><div class="small muted">Reshape a next-token distribution with temperature, top-k and top-p, then sample from it.</div></div><span style="margin-left:auto;font-size:22px">→</span></a>
   <h2>Check your understanding</h2>
-  <details class="qa"><summary>1. Raising temperature from 0.2 to 1.5 makes the distribution…</summary><div class="qa-body"><p><b>Answer:</b> Flatter (more random)</p><p>Dividing logits by a larger T shrinks differences between them, flattening the softmax.</p></div></details>
+  <details class="qa"><summary>1. You are building a customer-support chatbot. Which temperature is a good start?</summary><div class="qa-body"><p><b>Answer:</b> 0.2 (low)</p><p>Support answers should be consistent and accurate, so low temperature is best.</p></div></details>
   <p style="margin-top:18px"><a class="btn primary" href="../../#/learn/sampling">Take the interactive quiz &amp; track progress →</a></p>
   <nav class="concept-footer">
-    <a class="btn ghost" href="../../learn/transformer/">← The Transformer &amp; LLM Training</a>
+    <a class="btn ghost" href="../../learn/transformer/">← How LLMs Are Made</a>
     <a class="btn ghost" href="../../learn/prompting/">Prompt Engineering →</a>
   </nav>
 </article>
 </main>
 <footer class="site-footer seo-footer">
   <nav class="seo-links">
-    <div><b>ML Foundations</b><a href="../../learn/what-is-ml/">What is Machine Learning?</a><a href="../../learn/linear-regression/">Linear Regression &amp; Loss</a><a href="../../learn/gradient-descent/">Gradient Descent</a><a href="../../learn/overfitting/">Overfitting &amp; Bias-Variance</a><a href="../../learn/classification-metrics/">Classification Metrics</a></div>
-    <div><b>Deep Learning</b><a href="../../learn/neural-networks/">Neurons, Layers &amp; Activations</a><a href="../../learn/backpropagation/">Backpropagation</a><a href="../../learn/training-tricks/">Training Deep Networks</a></div>
-    <div><b>Transformers &amp; LLMs</b><a href="../../learn/tokenization/">Tokenization</a><a href="../../learn/embeddings/">Embeddings &amp; Vector Similarity</a><a href="../../learn/attention/">Self-Attention</a><a href="../../learn/transformer/">The Transformer &amp; LLM Training</a><a href="../../learn/sampling/">Decoding: Temperature, Top-k, Top-p</a></div>
-    <div><b>LLM Engineering</b><a href="../../learn/prompting/">Prompt Engineering</a><a href="../../learn/rag/">Retrieval-Augmented Generation (RAG)</a><a href="../../learn/agents/">Tool Use &amp; Agents</a><a href="../../learn/fine-tuning/">Fine-tuning &amp; LoRA</a><a href="../../learn/evaluation/">Evaluating LLM Apps</a></div>
-    <div><b>AI in Production</b><a href="../../learn/serving/">Serving: Latency &amp; Throughput</a><a href="../../learn/cost/">Cost Optimization</a><a href="../../learn/guardrails/">Safety &amp; Guardrails</a><a href="../../learn/monitoring/">Observability &amp; Drift</a></div>
+    <div><b>ML Foundations</b><a href="../../learn/what-is-ml/">What is Machine Learning?</a><a href="../../learn/linear-regression/">Linear Regression &amp; Loss</a><a href="../../learn/gradient-descent/">Gradient Descent</a><a href="../../learn/overfitting/">Overfitting</a><a href="../../learn/classification-metrics/">Precision &amp; Recall</a></div>
+    <div><b>Deep Learning</b><a href="../../learn/neural-networks/">Neural Networks</a><a href="../../learn/backpropagation/">Backpropagation</a><a href="../../learn/training-tricks/">Training Tips</a></div>
+    <div><b>Transformers &amp; LLMs</b><a href="../../learn/tokenization/">Tokens</a><a href="../../learn/embeddings/">Embeddings</a><a href="../../learn/attention/">Attention</a><a href="../../learn/transformer/">How LLMs Are Made</a><a href="../../learn/sampling/">Temperature</a></div>
+    <div><b>LLM Engineering</b><a href="../../learn/prompting/">Prompt Engineering</a><a href="../../learn/rag/">RAG: Chatbots That Know Your Documents</a><a href="../../learn/agents/">Tools &amp; Agents</a><a href="../../learn/fine-tuning/">Fine-tuning: Training on Your Data</a><a href="../../learn/evaluation/">Testing Your Chatbot</a></div>
+    <div><b>AI in Production</b><a href="../../learn/serving/">Making It Fast</a><a href="../../learn/cost/">Keeping Costs Down</a><a href="../../learn/guardrails/">Safety &amp; Guardrails</a><a href="../../learn/monitoring/">Monitoring Your Chatbot</a></div>
     <div><b>Labs</b><a href="../../labs/attention/">Self-Attention Visualizer</a><a href="../../labs/cost/">LLM Cost &amp; Latency Estimator</a><a href="../../labs/gradient/">Gradient Descent Playground</a><a href="../../labs/metrics/">Precision, Recall &amp; Thresholds</a><a href="../../labs/neural/">Neural Network Playground</a><a href="../../labs/overfit/">Overfitting &amp; Regularization</a><a href="../../labs/rag/">RAG Retrieval Lab</a><a href="../../labs/sampling/">Temperature &amp; Sampling</a><a href="../../labs/tokenizer/">BPE Tokenizer Lab</a></div>
   </nav>
   <p>⚠ AI Engineer Lab — © 2026 Hassan Tariq. Source code is copyright protected.</p>

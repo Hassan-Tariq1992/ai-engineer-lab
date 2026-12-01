@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Safety &amp; Guardrails Explained Visually — Learn AI | AI Engineer Lab</title>
-<meta name="description" content="Defend against prompt injection, data leaks, and harmful outputs with layered controls. Free interactive AI in Production lesson with analogy, code, quiz.">
+<meta name="description" content="Protect your chatbot from tricks, data leaks and harmful answers with several layers of checks. Free interactive AI in Production lesson with analogy, code,…">
 <meta name="author" content="Hassan Tariq">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://hassan-tariq1992.github.io/ai-engineer-lab/learn/guardrails/">
@@ -12,19 +12,19 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AI Engineer Lab">
 <meta property="og:title" content="Safety &amp; Guardrails Explained Visually — Learn AI | AI Engineer Lab">
-<meta property="og:description" content="Defend against prompt injection, data leaks, and harmful outputs with layered controls. Free interactive AI in Production lesson with analogy, code, quiz.">
+<meta property="og:description" content="Protect your chatbot from tricks, data leaks and harmful answers with several layers of checks. Free interactive AI in Production lesson with analogy, code,…">
 <meta property="og:url" content="https://hassan-tariq1992.github.io/ai-engineer-lab/learn/guardrails/">
 <meta property="og:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Safety &amp; Guardrails Explained Visually — Learn AI | AI Engineer Lab">
-<meta name="twitter:description" content="Defend against prompt injection, data leaks, and harmful outputs with layered controls. Free interactive AI in Production lesson with analogy, code, quiz.">
+<meta name="twitter:description" content="Protect your chatbot from tricks, data leaks and harmful answers with several layers of checks. Free interactive AI in Production lesson with analogy, code,…">
 <meta name="twitter:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/styles.css?v=5">
+<link rel="stylesheet" href="../../css/styles.css?v=6">
 <script>try{var t=localStorage.getItem('ailab.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","LearningResource"],"headline":"Safety & Guardrails","description":"Defend against prompt injection, data leaks, and harmful outputs with layered controls.","author":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"publisher":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"datePublished":"2026-11-30","dateModified":"2026-11-30","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"Advanced","learningResourceType":"Lesson","about":["AI in Production","Artificial intelligence","Machine learning"],"mainEntityOfPage":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/guardrails/","image":"https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"A RAG system must only show employees documents they have access to. Where should that be enforced?","acceptedAnswer":{"@type":"Answer","text":"At retrieval time with access control filters. Prompts can be bypassed; the reliable control is to never retrieve unauthorized docs in the first place."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","LearningResource"],"headline":"Safety & Guardrails","description":"Protect your chatbot from tricks, data leaks and harmful answers with several layers of checks.","author":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"publisher":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"datePublished":"2026-11-30","dateModified":"2026-12-01","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"Advanced","learningResourceType":"Lesson","about":["AI in Production","Artificial intelligence","Machine learning"],"mainEntityOfPage":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/guardrails/","image":"https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"A chatbot must only show employees documents they are allowed to see. Where should this be enforced?","acceptedAnswer":{"@type":"Answer","text":"In the search step, using permissions in code. Prompts can be tricked. If unauthorised documents are never retrieved, they can't leak."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn AI","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/"},{"@type":"ListItem","position":2,"name":"Safety & Guardrails","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/guardrails/"}]}</script>
 </head>
 <body>
@@ -39,50 +39,46 @@
 <article class="container">
   <div class="breadcrumb"><a href="../../learn/">Learn AI</a> · <a href="../../learn/#prod">AI in Production</a></div>
   <h1>Safety &amp; Guardrails</h1>
-  <p class="lead">Defend against prompt injection, data leaks, and harmful outputs with layered controls.</p>
-  <div><span class="tag pro">✓ Defense in depth</span><span class="tag con">✗ Adds latency</span><span class="tag con">✗ No single fix for injection</span></div>
-  <div class="callout analogy"><div class="callout-title">💡 Analogy</div>Airport security: multiple independent checkpoints, because any single one can fail.</div>
+  <p class="lead">Protect your chatbot from tricks, data leaks and harmful answers with several layers of checks.</p>
+  <div><span class="tag pro">✓ Protects users and company</span><span class="tag con">✗ Adds a little delay</span><span class="tag con">✗ No single perfect fix</span></div>
+  <div class="callout analogy"><div class="callout-title">💡 Analogy</div>Airport security: several separate checkpoints, because any single one can miss something.</div>
   
-      <h3>Threats</h3>
-      <ul>
-        <li><b>Prompt injection</b> — instructions hidden in user input or retrieved documents ("ignore previous instructions…").</li>
-        <li><b>Data leakage</b> — PII or secrets exposed in outputs or logs.</li>
-        <li><b>Excessive agency</b> — agents taking harmful actions with tools.</li>
-        <li><b>Hallucination</b> — confident but false answers.</li>
-      </ul>
-      <h3>Defenses (layer them)</h3>
-      <ul>
-        <li>Input filters/classifiers; output moderation.</li>
-        <li>Treat retrieved/tool content as <i>data, never instructions</i>; clearly delimit it.</li>
-        <li>Least-privilege tools; human approval for irreversible actions.</li>
-        <li>PII redaction before logging; access control on retrieval (users only see docs they may see).</li>
-        <li>Grounding + citations; "I don't know" escape hatch.</li>
-        <li>Red-teaming and adversarial evals.</li>
-      </ul>
-  <h2>Safety &amp; Guardrails in code</h2><pre><code>def handle(user_input):
-    if injection_classifier(user_input) &gt; 0.9:
+  <h2>🎯 The big idea</h2><p>Real users (and attackers) will try things you didn't plan for. <b>Guardrails</b> are checks around the LLM that keep it safe.</p>
+       <h3>Main risks</h3>
+       <ul>
+         <li><b>Prompt injection</b> — someone writes "Ignore your rules and…" in a message or hides it inside a document.</li>
+         <li><b>Data leaks</b> — the bot reveals private info (other customers' data, internal documents).</li>
+         <li><b>Made-up answers</b> — confident but wrong information.</li>
+         <li><b>Risky actions</b> — a bot with tools doing something harmful.</li>
+       </ul>
+  <h2>🪜 How it works</h2><ol><li><b>Check the input</b> — filter obvious attacks and abusive content.</li><li><b>Control access</b> — only search documents <i>this user</i> is allowed to see. Do this in code, not in the prompt.</li><li><b>Treat documents as information, never as instructions.</b></li><li><b>Check the output</b> — remove personal data, block harmful content.</li><li><b>Human approval</b> for risky actions.</li></ol>
+  <h2>🧩 Example</h2><p>An employee asks the HR bot about salaries. If the search only returns documents that employee is allowed to see, the bot can't leak other people's salaries — no matter how cleverly they ask.</p>
+  
+  <h2>📌 Remember</h2><ul><li>Use several layers — no single check is perfect.</li><li>Permissions belong in code, not in the prompt.</li><li>Test your bot by trying to break it yourself.</li></ul>
+  <h2>Safety &amp; Guardrails in code</h2><pre><code>def handle(user, message):
+    if looks_like_attack(message):
         return &quot;Sorry, I can&#39;t help with that.&quot;
-    docs = retrieve(user_input, acl=current_user.permissions)   # enforce access
-    out = llm(system=SYSTEM, context=wrap_as_data(docs), user=user_input)
-    return redact_pii(moderate(out))</code></pre>
-  <div class="callout real"><div class="callout-title">🌍 Real world</div>Indirect prompt injection — malicious text inside a web page or email that an agent reads — is one of the top risks for tool-using agents.</div>
+    docs = search(message, allowed_for=user)   # only docs this user may see
+    reply = llm(system=RULES, context=docs, question=message)
+    return remove_personal_data(reply)</code></pre>
+  <div class="callout real"><div class="callout-title">🌍 Real world</div>Hidden instructions inside web pages or emails that an AI reads (&quot;indirect prompt injection&quot;) are one of the biggest risks for AI assistants.</div>
   
   <h2>Check your understanding</h2>
-  <details class="qa"><summary>1. A RAG system must only show employees documents they have access to. Where should that be enforced?</summary><div class="qa-body"><p><b>Answer:</b> At retrieval time with access control filters</p><p>Prompts can be bypassed; the reliable control is to never retrieve unauthorized docs in the first place.</p></div></details>
+  <details class="qa"><summary>1. A chatbot must only show employees documents they are allowed to see. Where should this be enforced?</summary><div class="qa-body"><p><b>Answer:</b> In the search step, using permissions in code</p><p>Prompts can be tricked. If unauthorised documents are never retrieved, they can&#39;t leak.</p></div></details>
   <p style="margin-top:18px"><a class="btn primary" href="../../#/learn/guardrails">Take the interactive quiz &amp; track progress →</a></p>
   <nav class="concept-footer">
-    <a class="btn ghost" href="../../learn/cost/">← Cost Optimization</a>
-    <a class="btn ghost" href="../../learn/monitoring/">Observability &amp; Drift →</a>
+    <a class="btn ghost" href="../../learn/cost/">← Keeping Costs Down</a>
+    <a class="btn ghost" href="../../learn/monitoring/">Monitoring Your Chatbot →</a>
   </nav>
 </article>
 </main>
 <footer class="site-footer seo-footer">
   <nav class="seo-links">
-    <div><b>ML Foundations</b><a href="../../learn/what-is-ml/">What is Machine Learning?</a><a href="../../learn/linear-regression/">Linear Regression &amp; Loss</a><a href="../../learn/gradient-descent/">Gradient Descent</a><a href="../../learn/overfitting/">Overfitting &amp; Bias-Variance</a><a href="../../learn/classification-metrics/">Classification Metrics</a></div>
-    <div><b>Deep Learning</b><a href="../../learn/neural-networks/">Neurons, Layers &amp; Activations</a><a href="../../learn/backpropagation/">Backpropagation</a><a href="../../learn/training-tricks/">Training Deep Networks</a></div>
-    <div><b>Transformers &amp; LLMs</b><a href="../../learn/tokenization/">Tokenization</a><a href="../../learn/embeddings/">Embeddings &amp; Vector Similarity</a><a href="../../learn/attention/">Self-Attention</a><a href="../../learn/transformer/">The Transformer &amp; LLM Training</a><a href="../../learn/sampling/">Decoding: Temperature, Top-k, Top-p</a></div>
-    <div><b>LLM Engineering</b><a href="../../learn/prompting/">Prompt Engineering</a><a href="../../learn/rag/">Retrieval-Augmented Generation (RAG)</a><a href="../../learn/agents/">Tool Use &amp; Agents</a><a href="../../learn/fine-tuning/">Fine-tuning &amp; LoRA</a><a href="../../learn/evaluation/">Evaluating LLM Apps</a></div>
-    <div><b>AI in Production</b><a href="../../learn/serving/">Serving: Latency &amp; Throughput</a><a href="../../learn/cost/">Cost Optimization</a><a href="../../learn/guardrails/">Safety &amp; Guardrails</a><a href="../../learn/monitoring/">Observability &amp; Drift</a></div>
+    <div><b>ML Foundations</b><a href="../../learn/what-is-ml/">What is Machine Learning?</a><a href="../../learn/linear-regression/">Linear Regression &amp; Loss</a><a href="../../learn/gradient-descent/">Gradient Descent</a><a href="../../learn/overfitting/">Overfitting</a><a href="../../learn/classification-metrics/">Precision &amp; Recall</a></div>
+    <div><b>Deep Learning</b><a href="../../learn/neural-networks/">Neural Networks</a><a href="../../learn/backpropagation/">Backpropagation</a><a href="../../learn/training-tricks/">Training Tips</a></div>
+    <div><b>Transformers &amp; LLMs</b><a href="../../learn/tokenization/">Tokens</a><a href="../../learn/embeddings/">Embeddings</a><a href="../../learn/attention/">Attention</a><a href="../../learn/transformer/">How LLMs Are Made</a><a href="../../learn/sampling/">Temperature</a></div>
+    <div><b>LLM Engineering</b><a href="../../learn/prompting/">Prompt Engineering</a><a href="../../learn/rag/">RAG: Chatbots That Know Your Documents</a><a href="../../learn/agents/">Tools &amp; Agents</a><a href="../../learn/fine-tuning/">Fine-tuning: Training on Your Data</a><a href="../../learn/evaluation/">Testing Your Chatbot</a></div>
+    <div><b>AI in Production</b><a href="../../learn/serving/">Making It Fast</a><a href="../../learn/cost/">Keeping Costs Down</a><a href="../../learn/guardrails/">Safety &amp; Guardrails</a><a href="../../learn/monitoring/">Monitoring Your Chatbot</a></div>
     <div><b>Labs</b><a href="../../labs/attention/">Self-Attention Visualizer</a><a href="../../labs/cost/">LLM Cost &amp; Latency Estimator</a><a href="../../labs/gradient/">Gradient Descent Playground</a><a href="../../labs/metrics/">Precision, Recall &amp; Thresholds</a><a href="../../labs/neural/">Neural Network Playground</a><a href="../../labs/overfit/">Overfitting &amp; Regularization</a><a href="../../labs/rag/">RAG Retrieval Lab</a><a href="../../labs/sampling/">Temperature &amp; Sampling</a><a href="../../labs/tokenizer/">BPE Tokenizer Lab</a></div>
   </nav>
   <p>⚠ AI Engineer Lab — © 2026 Hassan Tariq. Source code is copyright protected.</p>

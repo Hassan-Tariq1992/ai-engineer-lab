@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What is Machine Learning? Explained Visually — Learn AI | AI Engineer Lab</title>
-<meta name="description" content="Instead of writing rules by hand, we show a program examples and let it find the rules itself. Free interactive ML Foundations lesson with analogy, code,…">
+<meta name="description" content="Instead of writing rules by hand, we show the computer lots of examples and it figures out the rules by itself. Free interactive ML Foundations lesson with…">
 <meta name="author" content="Hassan Tariq">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://hassan-tariq1992.github.io/ai-engineer-lab/learn/what-is-ml/">
@@ -12,19 +12,19 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AI Engineer Lab">
 <meta property="og:title" content="What is Machine Learning? Explained Visually — Learn AI | AI Engineer Lab">
-<meta property="og:description" content="Instead of writing rules by hand, we show a program examples and let it find the rules itself. Free interactive ML Foundations lesson with analogy, code,…">
+<meta property="og:description" content="Instead of writing rules by hand, we show the computer lots of examples and it figures out the rules by itself. Free interactive ML Foundations lesson with…">
 <meta property="og:url" content="https://hassan-tariq1992.github.io/ai-engineer-lab/learn/what-is-ml/">
 <meta property="og:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="What is Machine Learning? Explained Visually — Learn AI | AI Engineer Lab">
-<meta name="twitter:description" content="Instead of writing rules by hand, we show a program examples and let it find the rules itself. Free interactive ML Foundations lesson with analogy, code,…">
+<meta name="twitter:description" content="Instead of writing rules by hand, we show the computer lots of examples and it figures out the rules by itself. Free interactive ML Foundations lesson with…">
 <meta name="twitter:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/styles.css?v=5">
+<link rel="stylesheet" href="../../css/styles.css?v=6">
 <script>try{var t=localStorage.getItem('ailab.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","LearningResource"],"headline":"What is Machine Learning?","description":"Instead of writing rules by hand, we show a program examples and let it find the rules itself.","author":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"publisher":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"datePublished":"2026-11-30","dateModified":"2026-11-30","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"Beginner","learningResourceType":"Lesson","about":["ML Foundations","Artificial intelligence","Machine learning"],"mainEntityOfPage":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/what-is-ml/","image":"https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"A model that predicts house prices (a number) is doing…","acceptedAnswer":{"@type":"Answer","text":"Regression. Predicting a continuous number is regression."}},{"@type":"Question","name":"Why do we evaluate on a held-out test set?","acceptedAnswer":{"@type":"Answer","text":"To measure how the model performs on unseen data. Training accuracy can be inflated by memorization; only unseen data tells you about generalization."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","LearningResource"],"headline":"What is Machine Learning?","description":"Instead of writing rules by hand, we show the computer lots of examples and it figures out the rules by itself.","author":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"publisher":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"datePublished":"2026-11-30","dateModified":"2026-12-01","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"Beginner","learningResourceType":"Lesson","about":["ML Foundations","Artificial intelligence","Machine learning"],"mainEntityOfPage":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/what-is-ml/","image":"https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"A model that predicts a house price (a number) is doing…","acceptedAnswer":{"@type":"Answer","text":"Regression (predicting a number). Predicting a number is called regression. Picking a category (like spam / not spam) is classification."}},{"@type":"Question","name":"Why do we test the model on data it has never seen?","acceptedAnswer":{"@type":"Answer","text":"To check it really learned, not just memorised. A model can memorise the training examples. Only new examples show if it actually learned."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn AI","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/"},{"@type":"ListItem","position":2,"name":"What is Machine Learning?","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/what-is-ml/"}]}</script>
 </head>
 <body>
@@ -39,36 +39,31 @@
 <article class="container">
   <div class="breadcrumb"><a href="../../learn/">Learn AI</a> · <a href="../../learn/#ml">ML Foundations</a></div>
   <h1>What is Machine Learning?</h1>
-  <p class="lead">Instead of writing rules by hand, we show a program examples and let it find the rules itself.</p>
-  <div><span class="tag pro">✓ Learns from data</span><span class="tag pro">✓ Handles fuzzy problems</span><span class="tag con">✗ Needs lots of data</span><span class="tag con">✗ Hard to debug</span></div>
-  <div class="callout analogy"><div class="callout-title">💡 Analogy</div>Teaching a child to recognize dogs: you don&#39;t list rules (&quot;four legs, fur, tail&quot;); you point at many dogs and non-dogs until they get it.</div>
+  <p class="lead">Instead of writing rules by hand, we show the computer lots of examples and it figures out the rules by itself.</p>
+  <div><span class="tag pro">✓ Learns from data</span><span class="tag pro">✓ Handles fuzzy problems</span><span class="tag con">✗ Needs lots of examples</span><span class="tag con">✗ Hard to explain why</span></div>
+  <div class="callout analogy"><div class="callout-title">💡 Analogy</div>Teaching a child what a dog is. You don&#39;t give them a rulebook. You point at many dogs and say &quot;dog&quot;, and soon they recognise new dogs on their own.</div>
   
-      <p>Traditional software: <b>rules + data → answers</b>. Machine learning flips it: <b>data + answers → rules</b> (a <i>model</i>).</p>
-      <h3>The three main flavours</h3>
-      <ul>
-        <li><b>Supervised learning</b> — learn from labelled examples (email → spam / not spam). Regression predicts numbers; classification predicts categories.</li>
-        <li><b>Unsupervised learning</b> — find structure without labels (clustering customers, compressing data).</li>
-        <li><b>Reinforcement learning</b> — learn by trial and reward (game agents, RLHF for LLMs).</li>
-      </ul>
-      <h3>The universal recipe</h3>
-      <ol>
-        <li><b>Model</b>: a function with adjustable parameters, <code>ŷ = f(x; θ)</code>.</li>
-        <li><b>Loss</b>: a number that says how wrong the predictions are.</li>
-        <li><b>Optimizer</b>: a procedure that nudges θ to reduce the loss (usually gradient descent).</li>
-        <li><b>Evaluate</b> on data the model has never seen — that's what actually matters.</li>
-      </ol>
-      <p>LLMs follow the exact same recipe: the model is a transformer, the loss is "how surprised were you by the next token", and the optimizer is a gradient descent variant.</p>
-  <h2>What is Machine Learning? in code</h2><pre><code>from sklearn.model_selection import train_test_split
+  <h2>🎯 The big idea</h2><p>Normal programs follow rules that a person wrote. <b>Machine learning (ML)</b> is different: we give the computer <b>examples with answers</b>, and it learns the rules itself. The result is called a <b>model</b> — think of it as a "learned rulebook".</p>
+  <h2>🪜 How it works</h2><ol><li><b>Collect examples</b> — e.g. 10,000 emails, each marked "spam" or "not spam".</li><li><b>Train</b> — the computer looks at the examples and adjusts itself to get the answers right.</li><li><b>Test</b> — we check it on emails it has <i>never seen</i>, to see if it really learned.</li><li><b>Use it</b> — now it can label brand-new emails automatically.</li></ol>
+  <h2>🧩 Example</h2><p>A bank wants to spot fake transactions. Writing rules by hand is impossible — fraudsters keep changing tricks. So they give an ML model millions of past transactions labelled "fraud" or "ok", and it learns the patterns.</p>
+       <h3>Three common types</h3>
+       <ul>
+         <li><b>Learning from labelled examples</b> (supervised) — "here's the question and the right answer". Most common.</li>
+         <li><b>Finding groups on its own</b> (unsupervised) — e.g. grouping customers who behave alike.</li>
+         <li><b>Learning by trial and reward</b> (reinforcement) — like training a pet with treats.</li>
+       </ul>
+  
+  <h2>📌 Remember</h2><ul><li>ML = learning rules from examples instead of writing them.</li><li>Always test on <b>new</b> data the model hasn't seen.</li><li>LLMs like ChatGPT are also ML models — just very, very big ones.</li></ul>
+  <h2>What is Machine Learning? in code</h2><pre><code># Python: train a simple model in 3 lines
 from sklearn.linear_model import LogisticRegression
 
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
-model = LogisticRegression().fit(X_train, y_train)   # learn the rules
-print(&quot;accuracy on unseen data:&quot;, model.score(X_test, y_test))</code></pre>
-  <div class="callout real"><div class="callout-title">🌍 Real world</div>Gmail&#39;s spam filter, Netflix recommendations and your phone&#39;s face unlock are all supervised models trained on millions of labelled examples.</div>
+model = LogisticRegression().fit(train_examples, train_answers)  # learn
+print(model.score(test_examples, test_answers))                  # check on new data</code></pre>
+  <div class="callout real"><div class="callout-title">🌍 Real world</div>Gmail&#39;s spam filter, Netflix recommendations and face unlock on your phone are all ML models trained on lots of examples.</div>
   
   <h2>Check your understanding</h2>
-  <details class="qa"><summary>1. A model that predicts house prices (a number) is doing…</summary><div class="qa-body"><p><b>Answer:</b> Regression</p><p>Predicting a continuous number is regression.</p></div></details>
-  <details class="qa"><summary>2. Why do we evaluate on a held-out test set?</summary><div class="qa-body"><p><b>Answer:</b> To measure how the model performs on unseen data</p><p>Training accuracy can be inflated by memorization; only unseen data tells you about generalization.</p></div></details>
+  <details class="qa"><summary>1. A model that predicts a house price (a number) is doing…</summary><div class="qa-body"><p><b>Answer:</b> Regression (predicting a number)</p><p>Predicting a number is called regression. Picking a category (like spam / not spam) is classification.</p></div></details>
+  <details class="qa"><summary>2. Why do we test the model on data it has never seen?</summary><div class="qa-body"><p><b>Answer:</b> To check it really learned, not just memorised</p><p>A model can memorise the training examples. Only new examples show if it actually learned.</p></div></details>
   <p style="margin-top:18px"><a class="btn primary" href="../../#/learn/what-is-ml">Take the interactive quiz &amp; track progress →</a></p>
   <nav class="concept-footer">
     <span></span>
@@ -78,11 +73,11 @@ print(&quot;accuracy on unseen data:&quot;, model.score(X_test, y_test))</code><
 </main>
 <footer class="site-footer seo-footer">
   <nav class="seo-links">
-    <div><b>ML Foundations</b><a href="../../learn/what-is-ml/">What is Machine Learning?</a><a href="../../learn/linear-regression/">Linear Regression &amp; Loss</a><a href="../../learn/gradient-descent/">Gradient Descent</a><a href="../../learn/overfitting/">Overfitting &amp; Bias-Variance</a><a href="../../learn/classification-metrics/">Classification Metrics</a></div>
-    <div><b>Deep Learning</b><a href="../../learn/neural-networks/">Neurons, Layers &amp; Activations</a><a href="../../learn/backpropagation/">Backpropagation</a><a href="../../learn/training-tricks/">Training Deep Networks</a></div>
-    <div><b>Transformers &amp; LLMs</b><a href="../../learn/tokenization/">Tokenization</a><a href="../../learn/embeddings/">Embeddings &amp; Vector Similarity</a><a href="../../learn/attention/">Self-Attention</a><a href="../../learn/transformer/">The Transformer &amp; LLM Training</a><a href="../../learn/sampling/">Decoding: Temperature, Top-k, Top-p</a></div>
-    <div><b>LLM Engineering</b><a href="../../learn/prompting/">Prompt Engineering</a><a href="../../learn/rag/">Retrieval-Augmented Generation (RAG)</a><a href="../../learn/agents/">Tool Use &amp; Agents</a><a href="../../learn/fine-tuning/">Fine-tuning &amp; LoRA</a><a href="../../learn/evaluation/">Evaluating LLM Apps</a></div>
-    <div><b>AI in Production</b><a href="../../learn/serving/">Serving: Latency &amp; Throughput</a><a href="../../learn/cost/">Cost Optimization</a><a href="../../learn/guardrails/">Safety &amp; Guardrails</a><a href="../../learn/monitoring/">Observability &amp; Drift</a></div>
+    <div><b>ML Foundations</b><a href="../../learn/what-is-ml/">What is Machine Learning?</a><a href="../../learn/linear-regression/">Linear Regression &amp; Loss</a><a href="../../learn/gradient-descent/">Gradient Descent</a><a href="../../learn/overfitting/">Overfitting</a><a href="../../learn/classification-metrics/">Precision &amp; Recall</a></div>
+    <div><b>Deep Learning</b><a href="../../learn/neural-networks/">Neural Networks</a><a href="../../learn/backpropagation/">Backpropagation</a><a href="../../learn/training-tricks/">Training Tips</a></div>
+    <div><b>Transformers &amp; LLMs</b><a href="../../learn/tokenization/">Tokens</a><a href="../../learn/embeddings/">Embeddings</a><a href="../../learn/attention/">Attention</a><a href="../../learn/transformer/">How LLMs Are Made</a><a href="../../learn/sampling/">Temperature</a></div>
+    <div><b>LLM Engineering</b><a href="../../learn/prompting/">Prompt Engineering</a><a href="../../learn/rag/">RAG: Chatbots That Know Your Documents</a><a href="../../learn/agents/">Tools &amp; Agents</a><a href="../../learn/fine-tuning/">Fine-tuning: Training on Your Data</a><a href="../../learn/evaluation/">Testing Your Chatbot</a></div>
+    <div><b>AI in Production</b><a href="../../learn/serving/">Making It Fast</a><a href="../../learn/cost/">Keeping Costs Down</a><a href="../../learn/guardrails/">Safety &amp; Guardrails</a><a href="../../learn/monitoring/">Monitoring Your Chatbot</a></div>
     <div><b>Labs</b><a href="../../labs/attention/">Self-Attention Visualizer</a><a href="../../labs/cost/">LLM Cost &amp; Latency Estimator</a><a href="../../labs/gradient/">Gradient Descent Playground</a><a href="../../labs/metrics/">Precision, Recall &amp; Thresholds</a><a href="../../labs/neural/">Neural Network Playground</a><a href="../../labs/overfit/">Overfitting &amp; Regularization</a><a href="../../labs/rag/">RAG Retrieval Lab</a><a href="../../labs/sampling/">Temperature &amp; Sampling</a><a href="../../labs/tokenizer/">BPE Tokenizer Lab</a></div>
   </nav>
   <p>⚠ AI Engineer Lab — © 2026 Hassan Tariq. Source code is copyright protected.</p>

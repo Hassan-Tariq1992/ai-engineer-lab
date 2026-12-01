@@ -3,29 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Self-Attention Explained Visually — Learn AI | AI Engineer Lab</title>
-<meta name="description" content="Each token looks at every other token and decides how much to borrow from it. Free interactive Transformers &amp; LLMs lesson with analogy, code, quiz and a…">
+<title>Attention Explained Visually — Learn AI | AI Engineer Lab</title>
+<meta name="description" content="Attention lets each word look at the other words in the sentence to understand what it means. Free interactive Transformers &amp; LLMs lesson with analogy,…">
 <meta name="author" content="Hassan Tariq">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://hassan-tariq1992.github.io/ai-engineer-lab/learn/attention/">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AI Engineer Lab">
-<meta property="og:title" content="Self-Attention Explained Visually — Learn AI | AI Engineer Lab">
-<meta property="og:description" content="Each token looks at every other token and decides how much to borrow from it. Free interactive Transformers &amp; LLMs lesson with analogy, code, quiz and a…">
+<meta property="og:title" content="Attention Explained Visually — Learn AI | AI Engineer Lab">
+<meta property="og:description" content="Attention lets each word look at the other words in the sentence to understand what it means. Free interactive Transformers &amp; LLMs lesson with analogy,…">
 <meta property="og:url" content="https://hassan-tariq1992.github.io/ai-engineer-lab/learn/attention/">
 <meta property="og:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Self-Attention Explained Visually — Learn AI | AI Engineer Lab">
-<meta name="twitter:description" content="Each token looks at every other token and decides how much to borrow from it. Free interactive Transformers &amp; LLMs lesson with analogy, code, quiz and a…">
+<meta name="twitter:title" content="Attention Explained Visually — Learn AI | AI Engineer Lab">
+<meta name="twitter:description" content="Attention lets each word look at the other words in the sentence to understand what it means. Free interactive Transformers &amp; LLMs lesson with analogy,…">
 <meta name="twitter:image" content="https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/styles.css?v=5">
+<link rel="stylesheet" href="../../css/styles.css?v=6">
 <script>try{var t=localStorage.getItem('ailab.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","LearningResource"],"headline":"Self-Attention","description":"Each token looks at every other token and decides how much to borrow from it.","author":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"publisher":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"datePublished":"2026-11-30","dateModified":"2026-11-30","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"Intermediate","learningResourceType":"Lesson","about":["Transformers & LLMs","Artificial intelligence","Machine learning"],"mainEntityOfPage":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/attention/","image":"https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does the causal mask do in a GPT-style model?","acceptedAnswer":{"@type":"Answer","text":"Hides future tokens from each position. During generation the model must not peek at tokens it hasn't produced yet."}},{"@type":"Question","name":"Why divide by √d?","acceptedAnswer":{"@type":"Answer","text":"To keep dot products from growing with dimension and saturating softmax. Large scores push softmax to near one-hot, giving tiny gradients."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn AI","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/"},{"@type":"ListItem","position":2,"name":"Self-Attention","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/attention/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","LearningResource"],"headline":"Attention","description":"Attention lets each word look at the other words in the sentence to understand what it means.","author":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"publisher":{"@type":"Person","name":"Hassan Tariq","url":"https://hassan-tariq1992.github.io/ai-engineer-lab/"},"datePublished":"2026-11-30","dateModified":"2026-12-01","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"Intermediate","learningResourceType":"Lesson","about":["Transformers & LLMs","Artificial intelligence","Machine learning"],"mainEntityOfPage":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/attention/","image":"https://hassan-tariq1992.github.io/ai-engineer-lab/og-image.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does attention help the model do?","acceptedAnswer":{"@type":"Answer","text":"Understand each word using the words around it. Attention mixes in information from related words so each word is understood in context."}},{"@type":"Question","name":"What does the causal mask do when an LLM writes text?","acceptedAnswer":{"@type":"Answer","text":"Hides future words. While generating, a word can only look at words already written, not ones that come later."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn AI","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/"},{"@type":"ListItem","position":2,"name":"Attention","item":"https://hassan-tariq1992.github.io/ai-engineer-lab/learn/attention/"}]}</script>
 </head>
 <body>
 <header class="topbar">
@@ -38,50 +38,43 @@
 <main class="main" style="padding-top:28px">
 <article class="container">
   <div class="breadcrumb"><a href="../../learn/">Learn AI</a> · <a href="../../learn/#llm">Transformers &amp; LLMs</a></div>
-  <h1>Self-Attention</h1>
-  <p class="lead">Each token looks at every other token and decides how much to borrow from it.</p>
-  <div><span class="tag pro">✓ Captures long-range context</span><span class="tag pro">✓ Parallelizable</span><span class="tag con">✗ O(n²) memory/compute</span></div>
-  <div class="callout analogy"><div class="callout-title">💡 Analogy</div>In a meeting, each person (token) asks a question (Query), everyone holds up a name tag (Key), and you listen most to those whose tag matches your question — then take notes from their content (Value).</div>
+  <h1>Attention</h1>
+  <p class="lead">Attention lets each word look at the other words in the sentence to understand what it means.</p>
+  <div><span class="tag pro">✓ Understands context</span><span class="tag pro">✓ Works on all words at once</span><span class="tag con">✗ Costly for long texts</span></div>
+  <div class="callout analogy"><div class="callout-title">💡 Analogy</div>In &quot;The animal didn&#39;t cross the street because it was tired&quot;, you instantly know &quot;it&quot; = the animal. Attention is how the model makes that link.</div>
   
-      <p>For each token we compute three vectors: <b>Query</b>, <b>Key</b>, <b>Value</b>.</p>
-      <pre><code>Attention(Q, K, V) = softmax(Q·Kᵀ / √d) · V</code></pre>
-      <ul>
-        <li><b>Q·Kᵀ</b> — similarity score of every token pair.</li>
-        <li><b>/ √d</b> — scaling keeps scores from getting huge and making softmax too peaky.</li>
-        <li><b>softmax</b> — each row becomes weights summing to 1.</li>
-        <li><b>· V</b> — weighted mix of values.</li>
-      </ul>
-      <h3>Key ideas</h3>
-      <ul>
-        <li><b>Causal mask</b> — in decoders (GPT), a token can only attend to earlier tokens.</li>
-        <li><b>Multi-head</b> — several attention heads in parallel, each learning a different relation (syntax, coreference…).</li>
-        <li><b>Cost</b> is O(n²) in sequence length — why long contexts are expensive.</li>
-      </ul>
-  <h2>Self-Attention in code</h2><pre><code>def attention(Q, K, V, causal=True):
-    scores = Q @ K.T / np.sqrt(K.shape[-1])
-    if causal:
-        scores += np.triu(np.full(scores.shape, -np.inf), k=1)
-    weights = softmax(scores, axis=-1)
-    return weights @ V</code></pre>
-  <div class="callout real"><div class="callout-title">🌍 Real world</div>FlashAttention reorganizes this computation to be memory-efficient, and is a big reason modern models handle 100k+ token contexts.</div>
+  <h2>🎯 The big idea</h2><p>Words change meaning based on context. "Bank" means something different in "river bank" and "bank account". <b>Attention</b> lets every word decide which other words matter most for understanding it.</p>
+  <h2>🪜 How it works</h2><ol><li>Each word asks a question: "who is relevant to me?" (called the <b>Query</b>).</li><li>Each word also has a label saying what it's about (the <b>Key</b>).</li><li>Compare every question with every label → a relevance score for each pair.</li><li>Turn the scores into percentages that add up to 100% (using <b>softmax</b>).</li><li>Each word mixes in information from the others, weighted by those percentages.</li></ol>
+  <h2>🧩 Example</h2><p>For the word "it" in our animal sentence, attention might be: animal 60%, street 15%, tired 10%, others 15%. So the model understands "it" mostly as "the animal".</p>
+       <ul>
+         <li><b>Causal mask</b> — when writing text, a word may only look at words <i>before</i> it (it can't peek at the future).</li>
+         <li><b>Multiple heads</b> — the model runs several attentions at once, each noticing different things (grammar, who-is-who, etc.).</li>
+       </ul>
+  
+  <h2>📌 Remember</h2><ul><li>Attention = "which other words should I pay attention to?"</li><li>It's the key idea that made modern LLMs possible.</li><li>It gets expensive for very long texts — every word looks at every other word.</li></ul>
+  <h2>Attention in code</h2><pre><code># The whole idea in a few lines
+scores  = Q @ K.T / sqrt(d)        # how relevant is each word to each other word?
+weights = softmax(scores)          # turn into percentages
+output  = weights @ V              # mix the information</code></pre>
+  <div class="callout real"><div class="callout-title">🌍 Real world</div>The 2017 paper that introduced this was titled &quot;Attention Is All You Need&quot; — and it led to GPT, Claude and Gemini.</div>
   <a class="card link" href="../../#/lab/attention" style="margin:24px 0;display:flex;gap:16px;align-items:center"><span style="font-size:34px">🔍</span><div><div class="callout-title">Practice in the interactive lab</div><h3 style="margin:0">Self-Attention Visualizer</h3><div class="small muted">See how Q·Kᵀ scores, scaling, softmax and causal masking produce attention weights.</div></div><span style="margin-left:auto;font-size:22px">→</span></a>
   <h2>Check your understanding</h2>
-  <details class="qa"><summary>1. What does the causal mask do in a GPT-style model?</summary><div class="qa-body"><p><b>Answer:</b> Hides future tokens from each position</p><p>During generation the model must not peek at tokens it hasn&#39;t produced yet.</p></div></details>
-  <details class="qa"><summary>2. Why divide by √d?</summary><div class="qa-body"><p><b>Answer:</b> To keep dot products from growing with dimension and saturating softmax</p><p>Large scores push softmax to near one-hot, giving tiny gradients.</p></div></details>
+  <details class="qa"><summary>1. What does attention help the model do?</summary><div class="qa-body"><p><b>Answer:</b> Understand each word using the words around it</p><p>Attention mixes in information from related words so each word is understood in context.</p></div></details>
+  <details class="qa"><summary>2. What does the causal mask do when an LLM writes text?</summary><div class="qa-body"><p><b>Answer:</b> Hides future words</p><p>While generating, a word can only look at words already written, not ones that come later.</p></div></details>
   <p style="margin-top:18px"><a class="btn primary" href="../../#/learn/attention">Take the interactive quiz &amp; track progress →</a></p>
   <nav class="concept-footer">
-    <a class="btn ghost" href="../../learn/embeddings/">← Embeddings &amp; Vector Similarity</a>
-    <a class="btn ghost" href="../../learn/transformer/">The Transformer &amp; LLM Training →</a>
+    <a class="btn ghost" href="../../learn/embeddings/">← Embeddings</a>
+    <a class="btn ghost" href="../../learn/transformer/">How LLMs Are Made →</a>
   </nav>
 </article>
 </main>
 <footer class="site-footer seo-footer">
   <nav class="seo-links">
-    <div><b>ML Foundations</b><a href="../../learn/what-is-ml/">What is Machine Learning?</a><a href="../../learn/linear-regression/">Linear Regression &amp; Loss</a><a href="../../learn/gradient-descent/">Gradient Descent</a><a href="../../learn/overfitting/">Overfitting &amp; Bias-Variance</a><a href="../../learn/classification-metrics/">Classification Metrics</a></div>
-    <div><b>Deep Learning</b><a href="../../learn/neural-networks/">Neurons, Layers &amp; Activations</a><a href="../../learn/backpropagation/">Backpropagation</a><a href="../../learn/training-tricks/">Training Deep Networks</a></div>
-    <div><b>Transformers &amp; LLMs</b><a href="../../learn/tokenization/">Tokenization</a><a href="../../learn/embeddings/">Embeddings &amp; Vector Similarity</a><a href="../../learn/attention/">Self-Attention</a><a href="../../learn/transformer/">The Transformer &amp; LLM Training</a><a href="../../learn/sampling/">Decoding: Temperature, Top-k, Top-p</a></div>
-    <div><b>LLM Engineering</b><a href="../../learn/prompting/">Prompt Engineering</a><a href="../../learn/rag/">Retrieval-Augmented Generation (RAG)</a><a href="../../learn/agents/">Tool Use &amp; Agents</a><a href="../../learn/fine-tuning/">Fine-tuning &amp; LoRA</a><a href="../../learn/evaluation/">Evaluating LLM Apps</a></div>
-    <div><b>AI in Production</b><a href="../../learn/serving/">Serving: Latency &amp; Throughput</a><a href="../../learn/cost/">Cost Optimization</a><a href="../../learn/guardrails/">Safety &amp; Guardrails</a><a href="../../learn/monitoring/">Observability &amp; Drift</a></div>
+    <div><b>ML Foundations</b><a href="../../learn/what-is-ml/">What is Machine Learning?</a><a href="../../learn/linear-regression/">Linear Regression &amp; Loss</a><a href="../../learn/gradient-descent/">Gradient Descent</a><a href="../../learn/overfitting/">Overfitting</a><a href="../../learn/classification-metrics/">Precision &amp; Recall</a></div>
+    <div><b>Deep Learning</b><a href="../../learn/neural-networks/">Neural Networks</a><a href="../../learn/backpropagation/">Backpropagation</a><a href="../../learn/training-tricks/">Training Tips</a></div>
+    <div><b>Transformers &amp; LLMs</b><a href="../../learn/tokenization/">Tokens</a><a href="../../learn/embeddings/">Embeddings</a><a href="../../learn/attention/">Attention</a><a href="../../learn/transformer/">How LLMs Are Made</a><a href="../../learn/sampling/">Temperature</a></div>
+    <div><b>LLM Engineering</b><a href="../../learn/prompting/">Prompt Engineering</a><a href="../../learn/rag/">RAG: Chatbots That Know Your Documents</a><a href="../../learn/agents/">Tools &amp; Agents</a><a href="../../learn/fine-tuning/">Fine-tuning: Training on Your Data</a><a href="../../learn/evaluation/">Testing Your Chatbot</a></div>
+    <div><b>AI in Production</b><a href="../../learn/serving/">Making It Fast</a><a href="../../learn/cost/">Keeping Costs Down</a><a href="../../learn/guardrails/">Safety &amp; Guardrails</a><a href="../../learn/monitoring/">Monitoring Your Chatbot</a></div>
     <div><b>Labs</b><a href="../../labs/attention/">Self-Attention Visualizer</a><a href="../../labs/cost/">LLM Cost &amp; Latency Estimator</a><a href="../../labs/gradient/">Gradient Descent Playground</a><a href="../../labs/metrics/">Precision, Recall &amp; Thresholds</a><a href="../../labs/neural/">Neural Network Playground</a><a href="../../labs/overfit/">Overfitting &amp; Regularization</a><a href="../../labs/rag/">RAG Retrieval Lab</a><a href="../../labs/sampling/">Temperature &amp; Sampling</a><a href="../../labs/tokenizer/">BPE Tokenizer Lab</a></div>
   </nav>
   <p>⚠ AI Engineer Lab — © 2026 Hassan Tariq. Source code is copyright protected.</p>
